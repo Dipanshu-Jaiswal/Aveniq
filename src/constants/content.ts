@@ -18,7 +18,7 @@ export interface TechItem {
   category: string;
 }
 
-export type ServiceIconName = 'automation' | 'ai' | 'web' | 'apps' | 'seo';
+export type ServiceIconName = 'web-apps' | 'mobile-apps' | 'ai' | 'automation' | 'websites' | 'maintenance';
 
 export interface ServiceItem {
   id: string;
@@ -26,20 +26,12 @@ export interface ServiceItem {
   title: string;
   summary: string;
   deliverables: string[];
-  featured?: boolean;
 }
 
-export type WorkPreviewKind = 'automation' | 'assistant' | 'commerce' | 'portal';
-
-export interface WorkItem {
+export interface SecurityItem {
   id: string;
   title: string;
-  badge: 'Concept';
-  category: string;
-  summary: string;
-  tags: string[];
-  preview: WorkPreviewKind;
-  note: string;
+  text: string;
 }
 
 export interface ProcessStepItem {
@@ -62,277 +54,285 @@ export interface FaqItem {
 
 export const brand = {
   name: 'Aveniq',
-  tagline: 'Software & AI Studio',
+  tagline: 'Custom Web & App Development',
   email: 'hello@example.com',
   location: '[Your city / timezone]',
   availability: '[Booking status placeholder]',
   phone: '[+00 000 000 0000]',
   summary:
-    'We design and engineer custom automation, AI integrations, web platforms, and apps for teams ready to replace manual bottlenecks with reliable systems.',
+    'Aveniq is an app development company focused on custom web application development, full stack development, AI solutions, and long-term software maintenance.',
 };
 
 export const navLinks: NavLinkItem[] = [
-  { label: 'Services', to: '/', hash: '#services' },
+  { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
-  { label: 'About', to: '/', hash: '#about' },
+  { label: 'Process', to: '/process' },
   { label: 'FAQ', to: '/', hash: '#faq' },
 ];
 
+export const primaryCtaLabel = 'Start your project';
+
 export const heroContent = {
-  eyebrow: 'Software & AI Studio',
-  headline: 'Ship intelligent software that removes busywork.',
+  eyebrow: 'Custom Web & App Development',
+  headline: 'Custom Web & App Development, From Idea to Launch',
   subheadline:
-    'Aveniq designs and builds workflow automation, AI integrations, websites, apps, and search-ready foundations—engineered end to end.',
-  primaryCta: 'Book a call',
-  secondaryCta: 'Explore work',
-  workflowTitle: 'Example workflow',
-  workflowSubtitle: 'Concept automation loop',
+    'Tell us what you want to build. We handle planning, design, full stack development, launch, and ongoing software maintenance—so you have one team from start to finish.',
+  primaryCta: primaryCtaLabel,
+  secondaryCta: 'View our work',
+  workflowTitle: 'How a project moves',
+  workflowSubtitle: 'From first message to live app',
 };
 
 export const workflowSteps: WorkflowStep[] = [
   {
-    id: 'order',
+    id: 'idea',
     index: '01',
-    title: 'Order received',
-    detail: 'New request captured from web form or store.',
-    statusLabel: 'Triggered',
-    payload: 'event: order.created',
+    title: 'Share your idea',
+    detail: 'Tell us what your app should do and who will use it.',
+    statusLabel: 'Reviewed',
+    payload: 'step: discovery_brief',
   },
   {
-    id: 'check',
+    id: 'build',
     index: '02',
-    title: 'Smart check',
-    detail: 'Fields validated, inventory and rules verified.',
-    statusLabel: 'Verified',
-    payload: 'rule: stock_ok · risk_low',
+    title: 'Design & build',
+    detail: 'We map the screens, then handle full stack development in milestones.',
+    statusLabel: 'In progress',
+    payload: 'step: milestone_review',
   },
   {
-    id: 'invoice',
+    id: 'launch',
     index: '03',
-    title: 'Invoice sent',
-    detail: 'PDF invoice generated and queued via billing API.',
-    statusLabel: 'Generated',
-    payload: 'doc: INV-DEMO-042.pdf',
+    title: 'Secure launch',
+    detail: 'HTTPS, login checks, validation, and backups configured before release.',
+    statusLabel: 'Ready',
+    payload: 'step: production_deploy',
   },
   {
-    id: 'update',
+    id: 'maintain',
     index: '04',
-    title: 'Team update',
-    detail: 'Summary posted to Slack and CRM record synced.',
-    statusLabel: 'Delivered',
-    payload: 'channel: #ops-alerts',
+    title: 'Maintain & update',
+    detail: 'We monitor the app, apply updates, and add new features as you grow.',
+    statusLabel: 'Active',
+    payload: 'step: ongoing_support',
   },
 ];
 
 export const techStack: TechItem[] = [
-  { name: 'React', category: 'Frontend' },
-  { name: 'TypeScript', category: 'Language' },
-  { name: 'Vite', category: 'Tooling' },
-  { name: 'Node.js', category: 'Backend' },
-  { name: 'Python', category: 'AI & Data' },
-  { name: 'PostgreSQL', category: 'Database' },
-  { name: 'OpenAI API', category: 'AI' },
-  { name: 'n8n / Webhooks', category: 'Automation' },
-  { name: 'Docker', category: 'Infra' },
-  { name: 'REST & GraphQL', category: 'APIs' },
-  { name: 'Playwright', category: 'Testing' },
-  { name: 'Technical SEO', category: 'Growth' },
+  { name: 'Web Apps', category: 'Custom builds' },
+  { name: 'Mobile Apps', category: 'iOS & Android' },
+  { name: 'Full Stack Development', category: 'End to end' },
+  { name: 'AI Solutions', category: 'Practical AI' },
+  { name: 'Workflow Automation', category: 'Operations' },
+  { name: 'Business Websites', category: 'Fast & clear' },
+  { name: 'Software Maintenance', category: 'Monitoring' },
+  { name: 'Feature Updates', category: 'Post-launch' },
+  { name: 'Secure Login', category: 'Access' },
+  { name: 'Role-Based Access', category: 'Permissions' },
+  { name: 'HTTPS & Backups', category: 'Protection' },
 ];
 
 export const services: ServiceItem[] = [
+  {
+    id: 'web-apps',
+    icon: 'web-apps',
+    title: 'Web app development',
+    summary:
+      'Custom web application development built around your workflow—dashboards, booking tools, learning platforms, and client portals.',
+    deliverables: ['Full stack development', 'Admin panels', 'User accounts'],
+  },
+  {
+    id: 'mobile-apps',
+    icon: 'mobile-apps',
+    title: 'Mobile app development',
+    summary:
+      'Mobile apps planned, designed, built, and released for the people who use your service on the go.',
+    deliverables: ['UI flows', 'API connection', 'Store release prep'],
+  },
+  {
+    id: 'ai-solutions',
+    icon: 'ai',
+    title: 'AI solutions',
+    summary:
+      'Practical AI solutions that help your team answer questions, sort requests, or automate routine drafting with clear guardrails.',
+    deliverables: ['Document Q&A', 'Smart routing', 'Human review steps'],
+  },
   {
     id: 'automation',
     icon: 'automation',
     title: 'Automation',
     summary:
-      'Connect your forms, CRMs, spreadsheets, and billing tools so repetitive handoffs run reliably in the background.',
-    deliverables: ['Workflow mapping', 'Webhook pipelines', 'Error alerts'],
-    featured: true,
+      'Connect your forms, email, billing, and records so repetitive handoffs run automatically and require less manual typing.',
+    deliverables: ['Workflow mapping', 'Tool integrations', 'Failure alerts'],
   },
   {
-    id: 'ai-integration',
-    icon: 'ai',
-    title: 'AI integration',
+    id: 'websites',
+    icon: 'websites',
+    title: 'Websites',
     summary:
-      'Embed practical AI into daily operations—document Q&A, smart routing, drafting helpers, and structured extraction.',
-    deliverables: ['Knowledge retrieval', 'Guardrails & evals', 'API orchestration'],
-    featured: true,
+      'Fast, accessible websites written in plain language so visitors understand what you offer and know how to get in touch.',
+    deliverables: ['Mobile-first layout', 'Search basics', 'Clear enquiry flow'],
   },
   {
-    id: 'web',
-    icon: 'web',
-    title: 'Web',
+    id: 'maintenance',
+    icon: 'maintenance',
+    title: 'Maintenance and support',
     summary:
-      'Fast, accessible marketing sites and conversion-focused landing pages crafted with clean architecture and responsive polish.',
-    deliverables: ['Design systems', 'Responsive builds', 'Core Web Vitals'],
-  },
-  {
-    id: 'apps',
-    icon: 'apps',
-    title: 'Apps',
-    summary:
-      'Custom web applications, client portals, and internal dashboards tailored to how your team actually operates.',
-    deliverables: ['Auth & roles', 'Dashboards', 'Scalable APIs'],
-  },
-  {
-    id: 'seo',
-    icon: 'seo',
-    title: 'SEO',
-    summary:
-      'Technical search foundations built right into your code—semantic markup, speed optimization, structured data, and indexing hygiene.',
-    deliverables: ['Schema markup', 'Site speed', 'Metadata architecture'],
-  },
-];
-
-export const workItems: WorkItem[] = [
-  {
-    id: 'ops-flow-concept',
-    title: 'Order-to-Invoice Engine',
-    badge: 'Concept',
-    category: 'Automation',
-    summary:
-      'Demo pipeline that listens for incoming orders, validates line items, generates branded invoices, and alerts operations automatically.',
-    tags: ['Webhooks', 'Queueing', 'Billing API'],
-    preview: 'automation',
-    note: 'Concept demo — placeholder workflow architecture.',
-  },
-  {
-    id: 'doc-copilot-concept',
-    title: 'Internal Knowledge Assistant',
-    badge: 'Concept',
-    category: 'AI Integration',
-    summary:
-      'Concept workspace allowing support and ops staff to query SOPs, policies, and product docs with grounded citations.',
-    tags: ['RAG', 'Citations', 'Access Control'],
-    preview: 'assistant',
-    note: 'Concept demo — no live client data shown.',
-  },
-  {
-    id: 'studio-store-concept',
-    title: 'Modular Commerce Site',
-    badge: 'Concept',
-    category: 'Web & SEO',
-    summary:
-      'Concept storefront built for speed, structured product schema, clean filtering, and frictionless mobile checkout.',
-    tags: ['React', 'Schema', 'Performance'],
-    preview: 'commerce',
-    note: 'Concept demo — sample interface layout.',
-  },
-  {
-    id: 'client-portal-concept',
-    title: 'Operations Client Portal',
-    badge: 'Concept',
-    category: 'Web App',
-    summary:
-      'Concept dashboard where customers track project milestones, approve deliverables, and review invoices in one place.',
-    tags: ['TypeScript', 'Dashboards', 'Role Auth'],
-    preview: 'portal',
-    note: 'Concept demo — illustrative UI preview.',
+      'Ongoing software maintenance after launch—monitoring uptime, applying updates, running backups, and building new features when you need them.',
+    deliverables: ['Monitoring', 'Backups & updates', 'Feature additions'],
   },
 ];
 
 export const processSteps: ProcessStepItem[] = [
   {
     number: '01',
-    title: 'Discover',
+    title: 'Idea',
     summary:
-      'We map your goals, existing tools, and bottlenecks to define the smallest scope that delivers real value.',
-    output: 'Scope brief & workflow map',
+      'You contact us with what you want to build. We listen to your goals, users, and must-have features.',
+    output: 'Clear project goal summary',
   },
   {
     number: '02',
-    title: 'Design',
+    title: 'Plan',
     summary:
-      'You review interactive layouts, data flows, and system architecture before production code begins.',
-    output: 'UI prototype & technical plan',
+      'We break the work into a simple scope, screen list, and timeline so you know what is included before we begin.',
+    output: 'Scope plan & milestone schedule',
   },
   {
     number: '03',
-    title: 'Build',
+    title: 'Design',
     summary:
-      'We develop in clean, visible milestones with clear check-ins so you can test features as they take shape.',
-    output: 'Working staging releases',
+      'We shape the layout and user flow so you can review how the application looks and works before coding.',
+    output: 'Screen layouts & flow review',
   },
   {
     number: '04',
+    title: 'Develop',
+    summary:
+      'We handle full stack development in steady milestones, sharing progress so you can test and give feedback.',
+    output: 'Working staging builds',
+  },
+  {
+    number: '05',
     title: 'Launch',
     summary:
-      'We deploy, verify performance and monitoring, hand over documentation, and stay available for iteration.',
-    output: 'Production deploy & handover',
+      'We configure HTTPS, backups, and access controls, check the app on mobile and desktop, and deploy it live.',
+    output: 'Live release & handover',
+  },
+  {
+    number: '06',
+    title: 'Maintain',
+    summary:
+      'After launch, we stay available for software maintenance—monitoring, fixing issues, applying updates, and adding new features.',
+    output: 'Monitoring, updates & support',
   },
 ];
 
+export const securityContent = {
+  eyebrow: 'Built with security in mind',
+  headline: 'Practical security steps included in every build.',
+  lead: 'No software can promise zero risk. Instead, we focus on the essential practices that keep user accounts, data, and live applications protected during daily use.',
+  items: [
+    {
+      id: 'secure-login',
+      title: 'Secure login',
+      text: 'Protected sign-in flows with hashed passwords and safe session handling so user accounts are properly guarded.',
+    },
+    {
+      id: 'role-based-access',
+      title: 'Role-based access',
+      text: 'Permissions limit each person—such as admin, staff, or customer—to only the screens and actions meant for them.',
+    },
+    {
+      id: 'https',
+      title: 'HTTPS',
+      text: 'All traffic between your users and the application is encrypted in transit using HTTPS.',
+    },
+    {
+      id: 'input-validation',
+      title: 'Input validation',
+      text: 'Form and request inputs are checked on both the browser and server before data is stored or processed.',
+    },
+    {
+      id: 'backups-updates',
+      title: 'Backups and updates',
+      text: 'Regular backups and scheduled software updates help keep your application recoverable and current after launch.',
+    },
+  ] as SecurityItem[],
+};
+
 export const aboutContent = {
   eyebrow: 'About Aveniq',
-  headline: 'Built like a product team, priced like a focused studio.',
+  headline: 'One app development company from first idea to ongoing care.',
   description:
-    'Aveniq is an independent software and AI studio helping founders and growing teams turn complex workflows into calm, dependable software. [Add your studio origin story, founding year, or team bio here.]',
-  placeholderNote: 'Placeholder details — replace with your real team, location, and studio highlights.',
+    'When you reach out to Aveniq, we work with you directly to plan, design, build, and launch the application you need. After release, we monitor it, handle software maintenance, and add updates as your business grows. [Add your studio background, location, or team details here.]',
+  placeholderNote: 'Placeholder details — replace with your real team, location, and studio story.',
   pillars: [
     {
-      title: 'Clarity before code',
-      text: 'Every engagement starts with a plain-English spec and visual flow so there are no surprises halfway through.',
+      title: 'Plain-English planning',
+      text: 'We explain choices clearly before writing code so you always know what is being built and why.',
     },
     {
-      title: 'Practical AI, not hype',
-      text: 'We only recommend AI where it saves measurable effort or improves quality—with human review built in.',
+      title: 'Full stack development',
+      text: 'Design, frontend, backend, database, and deployment handled together as one coordinated build.',
     },
     {
-      title: 'Built to hand over cleanly',
-      text: 'Typed codebases, clear documentation, and zero unnecessary lock-in so your team owns what we build.',
+      title: 'Support after launch',
+      text: 'We do not disappear once the site goes live. Monitoring, fixes, and future updates stay easy to request.',
     },
     {
-      title: 'Direct senior communication',
-      text: 'You talk directly with the people designing and engineering your product—no layers of account managers.',
+      title: 'Practical AI & automation',
+      text: 'We only add AI solutions or automation where they genuinely save time for your team or users.',
     },
   ] as ValuePillar[],
 };
 
 export const faqs: FaqItem[] = [
   {
-    id: 'faq-timeline',
-    question: 'How long does a typical project take?',
+    id: 'faq-cost',
+    question: 'How much does a custom web or mobile app cost?',
     answer:
-      'Smaller automation workflows or focused websites typically take a few weeks. Custom web apps and multi-step AI integrations take longer depending on scope, integrations, and review cycles. After our discovery call, you receive a milestone schedule before any work starts.',
+      'Every project is quoted after we review your goals, screens, and features. [Placeholder: add your typical starting budget or pricing range here once finalized.]',
   },
   {
-    id: 'faq-pricing',
-    question: 'How do you price projects?',
+    id: 'faq-timeline',
+    question: 'How long will my project take from idea to launch?',
     answer:
-      'We work with clear fixed-scope proposals for well-defined builds, or monthly sprint retainers for ongoing iteration. Pricing placeholders and exact bands can be discussed on your intro call based on your goals.',
+      'Smaller websites or automation workflows take less time than full custom web application development or mobile apps. You receive a milestone schedule during the Plan stage before development starts. [Placeholder: add your typical week ranges here.]',
+  },
+  {
+    id: 'faq-maintenance',
+    question: 'Do you handle software maintenance after launch?',
+    answer:
+      'Yes. We can monitor your live application, run backups, fix issues, and keep dependencies updated. [Placeholder: add your monthly maintenance plan details and response window here.]',
+  },
+  {
+    id: 'faq-updates',
+    question: 'Can you add new features or updates later?',
+    answer:
+      'Yes. We build applications so new pages, workflows, or AI solutions can be added cleanly in future phases whenever your needs change.',
+  },
+  {
+    id: 'faq-security',
+    question: 'How do you keep my application secure?',
+    answer:
+      'We build with practical safeguards including secure login, role-based access, HTTPS, input validation, backups, and regular updates. No system can promise zero risk, so we also discuss any specific privacy needs during planning.',
   },
   {
     id: 'faq-ownership',
-    question: 'Do we own the code and accounts?',
+    question: 'Who owns the code and accounts when the project is done?',
     answer:
-      'Yes. Once final payment is settled, you own the source code, designs, and documentation. Third-party services and cloud accounts are always set up under your own ownership.',
-  },
-  {
-    id: 'faq-ai-data',
-    question: 'How do you handle data privacy with AI features?',
-    answer:
-      'We follow least-privilege access, use API providers configured not to train on customer payloads where supported, and keep sensitive records scoped with clear boundaries. We review security requirements with you during Discovery.',
-  },
-  {
-    id: 'faq-existing-stack',
-    question: 'Can you work with our existing website or tools?',
-    answer:
-      'Yes. Many projects plug directly into your current CRM, email, billing, or internal databases via APIs and webhooks—no need to rebuild everything from scratch unless it makes sense.',
-  },
-  {
-    id: 'faq-after-launch',
-    question: 'What happens after launch?',
-    answer:
-      'We include a handover walkthrough and documentation so your team feels confident using the system. If you want ongoing monitoring, updates, or new features, we offer flexible support retainers.',
+      '[Placeholder: confirm your exact code ownership and payment-completion terms in your client agreement—for example, full source-code and account handover once final payment is complete.]',
   },
 ];
 
 export const projectTypes = [
+  'Web app development',
+  'Mobile app development',
+  'AI solutions',
   'Automation',
-  'AI integration',
   'Website',
-  'Web app',
-  'SEO & performance',
+  'Maintenance and support',
   'Not sure yet',
 ];
 
@@ -341,12 +341,12 @@ export const footerLinks = {
     { label: 'Services', to: '/services' },
     { label: 'Work', to: '/work' },
     { label: 'Process', to: '/process' },
-    { label: 'About', to: '/', hash: '#about' },
+    { label: 'Security', to: '/', hash: '#security' },
     { label: 'FAQ', to: '/', hash: '#faq' },
   ],
   connect: [
-    { label: 'Book a call', to: '/', hash: '#contact' },
-    { label: 'Contact page', to: '/contact' },
+    { label: primaryCtaLabel, to: '/contact' },
+    { label: 'Contact form', to: '/', hash: '#contact' },
     { label: '[LinkedIn placeholder]', href: '#contact' },
     { label: '[GitHub placeholder]', href: '#contact' },
   ],

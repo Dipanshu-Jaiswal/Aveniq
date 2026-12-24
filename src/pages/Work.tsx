@@ -1,21 +1,25 @@
+import Seo from '../components/common/Seo';
 import SectionHeader from '../components/common/SectionHeader';
 import ProjectCard from '../components/common/ProjectCard';
 import ContactSection from '../components/landing/ContactSection';
 import { projects } from '../constants/projects';
+import { pageSeo } from '../constants/seo';
 
 export default function Work() {
   return (
     <>
-      <section className="section work-page-section" aria-labelledby="work-page-heading">
-        <div className="container">
+      <Seo {...pageSeo.work} />
+      <section className="py-[clamp(56px,8vw,96px)]" aria-labelledby="work-page-heading">
+        <div className="site-container">
           <SectionHeader
             id="work-page-heading"
+            as="h1"
             eyebrow="Work"
-            title="Live projects we have built."
-            lead="Browse shipped projects from Aveniq. To add a new project, append an entry in src/constants/projects.ts."
+            title="Live applications we have built."
+            lead="Browse shipped projects from Aveniq, from initial idea through full stack development and launch."
           />
 
-          <div className="projects-grid">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] gap-5">
             {projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} delay={index * 90} />
             ))}

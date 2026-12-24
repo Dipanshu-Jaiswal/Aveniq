@@ -21,14 +21,6 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
-    id: 'thinkly',
-    name: 'Thinkly',
-    description: '[Add a one- or two-sentence description of what Thinkly does.]',
-    liveUrl: 'https://thinkly-amber.vercel.app/',
-    status: 'Live',
-    coverVariant: 'default',
-  },
-  {
     id: 'studynotion',
     name: 'StudyNotion (EdTech platform)',
     description:
@@ -39,6 +31,8 @@ export const projects: Project[] = [
       'Video lectures and live classes',
       'Online payment, with course access after a successful payment',
     ],
+    liveUrl: 'https://thinkly-amber.vercel.app/',
+    status: 'Live',
     coverVariant: 'edtech',
   },
 ];

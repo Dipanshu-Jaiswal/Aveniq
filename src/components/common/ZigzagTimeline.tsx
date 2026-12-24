@@ -185,10 +185,10 @@ export default function ZigzagTimeline({
   }, [steps]);
 
   return (
-    <div ref={containerRef} className="zigzag-timeline">
+    <div ref={containerRef} className="relative py-3">
       <svg
         ref={svgRef}
-        className="zigzag-svg"
+        className="pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-visible"
         aria-hidden="true"
         focusable="false"
       >
@@ -218,7 +218,6 @@ export default function ZigzagTimeline({
         />
         <g
           ref={cursorRef}
-          className="zigzag-cursor"
           style={{ opacity: 0 }}
           filter="url(#zigzag-cursor-glow)"
         >
@@ -227,7 +226,10 @@ export default function ZigzagTimeline({
         </g>
       </svg>
 
-      <ol className="zigzag-list" aria-label={ariaLabel}>
+      <ol
+        className="relative z-[2] m-0 grid list-none gap-5 p-0 min-[721px]:gap-7"
+        aria-label={ariaLabel}
+      >
         {steps.map((step, index) => {
           const isLeft = index % 2 === 0;
           return (
@@ -236,25 +238,33 @@ export default function ZigzagTimeline({
               ref={(el) => {
                 stepRefs.current[index] = el;
               }}
-              className={`zigzag-item ${isLeft ? 'is-left' : 'is-right'}`}
+              className={`zigzag-item relative grid grid-cols-[minmax(0,1fr)_128px_minmax(0,1fr)] items-center ${
+                isLeft ? 'is-left' : 'is-right'
+              }`}
             >
               <span
                 ref={(el) => {
                   nodeRefs.current[index] = el;
                 }}
                 data-zigzag-node
-                className="zigzag-node"
+                className="zigzag-node absolute top-1/2 z-[3] h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-ink/28 bg-sand transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out motion-reduce:transition-none"
                 aria-hidden="true"
               />
 
-              <article className="card zigzag-card">
-                <span className="process-num">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p className="service-desc">{step.summary}</p>
-                {step.output ? (
-                  <div className="process-output">Deliverable: {step.output}</div>
-                ) : null}
-              </article>
+              <div className="zigzag-card-wrap group h-full">
+                <article className="zigzag-card flex h-full flex-col gap-3.5 rounded-[20px] border border-ink/14 border-t-[3px] border-t-ink/14 bg-sand p-[clamp(22px,3vw,30px)] opacity-72 shadow-[0_8px_24px_-18px_rgba(15,42,46,0.25)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none">
+                  <span className="process-num w-fit rounded-full bg-lime px-2.5 py-1 font-mono text-[0.84rem] font-medium text-deep-green">
+                    {step.number}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p className="text-[0.95rem] text-ink/72">{step.summary}</p>
+                  {step.output ? (
+                    <div className="mt-auto border-t border-dashed border-ink/14 pt-3 font-mono text-[0.74rem] text-ink/72">
+                      Deliverable: {step.output}
+                    </div>
+                  ) : null}
+                </article>
+              </div>
             </li>
           );
         })}

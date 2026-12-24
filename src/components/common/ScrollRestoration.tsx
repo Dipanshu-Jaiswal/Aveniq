@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 const STORAGE_PREFIX = 'aveniq:scroll:';
 const RESTORE_EVENT = 'aveniq:scroll-restored';
 const MAX_RESTORE_WAIT_MS = 1200;
@@ -59,7 +62,7 @@ export default function ScrollRestoration() {
 
   activeKeyRef.current = routeKey;
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
@@ -98,7 +101,7 @@ export default function ScrollRestoration() {
   }, []);
 
   // Restore scroll position on reload / back-forward, or reset to top on new link clicks.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const isInitialMount = isFirstRenderRef.current;
     isFirstRenderRef.current = false;
 

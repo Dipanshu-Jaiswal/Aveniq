@@ -148,7 +148,7 @@ export default function StackedFaq({
   return (
     <ol
       ref={listRef}
-      className={`stacked-faq ${usePlainList ? 'is-plain' : ''}`}
+      className={`stacked-faq m-0 grid list-none gap-11 p-0 pb-12 ${usePlainList ? 'is-plain' : ''}`}
       aria-label={ariaLabel}
     >
       {items.map((item, index) => (
@@ -157,7 +157,7 @@ export default function StackedFaq({
           ref={(el) => {
             itemRefs.current[index] = el;
           }}
-          className="stacked-faq-item"
+          className="stacked-faq-item sticky"
           style={
             usePlainList
               ? undefined
@@ -171,15 +171,10 @@ export default function StackedFaq({
             ref={(el) => {
               cardRefs.current[index] = el;
             }}
-            className="stacked-faq-card"
+            className="stacked-faq-card stacked-faq-shadow grid origin-[top_center] gap-3 rounded-[20px] border border-ink/16 border-t-[3px] border-t-teal bg-sand p-[clamp(22px,3vw,30px)] will-change-[transform,opacity]"
           >
-            <div className="stacked-faq-meta">
-              <span className="stacked-faq-count">
-                {index + 1}/{items.length}
-              </span>
-            </div>
-            <h3>{item.question}</h3>
-            <p>{item.answer}</p>
+            <h3 className="text-[clamp(1.08rem,1.8vw,1.28rem)] text-ink">{item.question}</h3>
+            <p className="text-[0.96rem] leading-[1.62] text-ink/72">{item.answer}</p>
           </article>
         </li>
       ))}

@@ -2,18 +2,23 @@ import SectionHeader from '../common/SectionHeader';
 import ZigzagTimeline from '../common/ZigzagTimeline';
 import { processSteps } from '../../constants/content';
 
-export default function HowItWorks() {
+interface HowItWorksProps {
+  headingLevel?: 'h1' | 'h2';
+}
+
+export default function HowItWorks({ headingLevel = 'h2' }: HowItWorksProps) {
   return (
-    <section id="process" className="section" aria-labelledby="process-heading">
-      <div className="container">
+    <section id="process" className="py-[clamp(56px,8vw,96px)]" aria-labelledby="process-heading">
+      <div className="site-container">
         <SectionHeader
           id="process-heading"
-          eyebrow="How we work"
-          title="From rough idea to live system in four clear stages."
-          lead="No black-box sprints. You see every screen, rule, and milestone before it goes live."
+          as={headingLevel}
+          eyebrow="Process"
+          title="Idea, Plan, Design, Develop, Launch, Maintain."
+          lead="Six straightforward stages so you always know what is happening next and what you will receive."
         />
 
-        <ZigzagTimeline steps={processSteps} ariaLabel="How we work steps" />
+        <ZigzagTimeline steps={processSteps} ariaLabel="Project process steps" />
       </div>
     </section>
   );

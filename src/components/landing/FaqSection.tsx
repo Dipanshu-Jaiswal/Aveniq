@@ -4,10 +4,10 @@ import { faqs } from '../../constants/content';
 
 export default function FaqSection() {
   return (
-    <section id="faq" className="section" aria-labelledby="faq-heading">
-      <div className="container">
-        <div className="faq-layout faq-layout--stacked">
-          <div className="faq-sticky-head">
+    <section id="faq" className="py-[clamp(56px,8vw,96px)]" aria-labelledby="faq-heading">
+      <div className="site-container">
+        <div className="grid grid-cols-1 items-start gap-[clamp(24px,5vw,56px)] min-[981px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <div className="self-start min-[981px]:sticky min-[981px]:top-[104px]">
             <SectionHeader
               id="faq-heading"
               eyebrow="FAQ"
