@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
+import emailjs from '@emailjs/browser';
 import Reveal from '../common/Reveal';
+import CustomSelect from '../common/CustomSelect';
 import { getSupabaseClient } from '../../lib/supabase';
 import { brand, primaryCtaLabel, projectTypes } from '../../constants/content';
 
@@ -13,7 +15,7 @@ interface FormValues {
   phone: string;
   projectType: string;
   description: string;
-  website: string; // honeypot
+  fax_ext_hp: string; // honeypot (renamed to avoid browser/password-manager autofill)
 }
 
 interface FormErrors {
@@ -24,25 +26,19 @@ interface FormErrors {
   description?: string;
 }
 
-interface SubmitResponse {
-  ok?: boolean;
-  id?: string;
-  error?: string;
-  errors?: FormErrors;
-  emailWarning?: boolean;
-}
-
 const initialValues: FormValues = {
   name: '',
   email: '',
   phone: '',
   projectType: '',
   description: '',
-  website: '',
+  fax_ext_hp: '',
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d()\s-]{7,25}$/;
+
+const delay = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
 const inputClasses =
   'h-[46px] w-full rounded-[10px] border border-ink/24 bg-surface-input px-3.5 py-2.5 text-[0.94rem] text-ink transition-[border-color,box-shadow] duration-200 ease-out focus:border-deep-green focus:shadow-[0_0_0_3px_rgba(198,243,107,0.45)] focus:outline-none disabled:opacity-60 motion-reduce:transition-none';
@@ -52,13 +48,13 @@ const textareaClasses =
 
 export default function ContactSection({ headingLevel = 'h2' }: ContactSectionProps) {
   const Heading = headingLevel;
+  const submittingRef = useRef(false);
 
   const [values, setValues] = useState<FormValues>(initialValues);
   const [submittedName, setSubmittedName] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [emailWarning, setEmailWarning] = useState(false);
 
   const validate = (next: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -81,7 +77,7 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
       nextErrors.phone = 'Enter a valid phone number.';
     }
     if (!projectTypes.includes(next.projectType)) {
-      nextErrors.projectType = 'Select a project type.';
+      nextErrors.projectType = 'Please select a project type';
     }
     if (description.length < 10) {
       nextErrors.description = 'Add a short project summary (10+ chars).';
@@ -93,70 +89,122 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitError(null);
+    console.log('[ContactForm] Submit triggered', {
+      status,
+      isLocked: submittingRef.current,
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      projectType: values.projectType,
+      descriptionLen: values.description.length,
+    });
 
+    if (submittingRef.current) {
+      console.warn('[ContactForm] Submit blocked: already submitting (submittingRef is true).');
+      return;
+    }
+
+    setSubmitError(null);
     const validationErrors = validate(values);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
+      console.log('[ContactForm] Validation failed:', validationErrors);
+      return;
+    }
+    console.log('[ContactForm] Validation passed.');
+
+    // Honeypot: reject silently but log clearly for debugging
+    if (values.fax_ext_hp.trim().length > 0) {
+      console.warn(
+        '[ContactForm] Submit blocked by honeypot field (fax_ext_hp):',
+        values.fax_ext_hp
+      );
+      setSubmittedName(values.name.trim());
+      setValues(initialValues);
+      setStatus('success');
       return;
     }
 
     const supabase = getSupabaseClient();
     if (!supabase) {
+      console.error('[ContactForm] Supabase client missing. Check VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env (and restart dev server).');
       setStatus('error');
-      setSubmitError(
-        'Contact form is not connected yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.'
-      );
+      setSubmitError('Form is not configured yet. Please check your .env settings.');
       return;
     }
 
+    submittingRef.current = true;
     setStatus('submitting');
 
+    const payload = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+      project_type: values.projectType,
+      description: values.description.trim(),
+    };
+
     try {
-      const { data, error } = await supabase.functions.invoke<SubmitResponse>('submit-request', {
-        body: {
-          name: values.name.trim(),
-          email: values.email.trim(),
-          phone: values.phone.trim(),
-          projectType: values.projectType,
-          description: values.description.trim(),
-          website: values.website,
-        },
+      // Save to Supabase (do not chain .select())
+      console.log('[ContactForm] Inserting into Supabase project_requests...', payload);
+      const { error: dbError } = await supabase.from('project_requests').insert(payload);
+      if (dbError) {
+        console.error('[ContactForm] Supabase insert error:', dbError);
+        setStatus('error');
+        setSubmitError('Could not save your request. Please try again.');
+        return;
+      }
+      console.log('[ContactForm] Supabase insert succeeded.');
+
+      // Send emails via EmailJS (keep saved request even if email fails)
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined;
+      const ownerTemplateId = import.meta.env.VITE_EMAILJS_OWNER_TEMPLATE_ID as string | undefined;
+      const clientTemplateId = import.meta.env.VITE_EMAILJS_CLIENT_TEMPLATE_ID as
+        | string
+        | undefined;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined;
+
+      console.log('[ContactForm] EmailJS env check:', {
+        hasServiceId: Boolean(serviceId),
+        hasOwnerTemplateId: Boolean(ownerTemplateId),
+        hasClientTemplateId: Boolean(clientTemplateId),
+        hasPublicKey: Boolean(publicKey),
       });
 
-      if (error) {
-        let message = 'Something went wrong while sending your request. Please try again.';
-        if ('context' in error && error.context instanceof Response) {
-          const payload = (await error.context.json().catch(() => null)) as SubmitResponse | null;
-          if (payload?.errors) {
-            setErrors(payload.errors);
-          }
-          if (payload?.error) {
-            message = payload.error;
-          }
+      if (serviceId && ownerTemplateId && clientTemplateId && publicKey) {
+        try {
+          console.log('[ContactForm] Sending owner email via EmailJS...');
+          const ownerRes = await emailjs.send(serviceId, ownerTemplateId, payload, { publicKey });
+          console.log('[ContactForm] Owner email sent:', ownerRes);
+        } catch (err) {
+          console.error('[ContactForm] Owner email failed:', err);
         }
-        setStatus('error');
-        setSubmitError(message);
-        return;
+
+        console.log('[ContactForm] Waiting 1.1s before sending client email...');
+        await delay(1100);
+
+        try {
+          console.log('[ContactForm] Sending client confirmation email via EmailJS...');
+          const clientRes = await emailjs.send(serviceId, clientTemplateId, payload, { publicKey });
+          console.log('[ContactForm] Client email sent:', clientRes);
+        } catch (err) {
+          console.error('[ContactForm] Client confirmation email failed:', err);
+        }
+      } else {
+        console.error('[ContactForm] Missing one or more EmailJS environment variables.');
       }
 
-      if (!data?.ok) {
-        if (data?.errors) {
-          setErrors(data.errors);
-        }
-        setStatus('error');
-        setSubmitError(data?.error ?? 'Could not submit your request. Please try again.');
-        return;
-      }
-
-      setSubmittedName(values.name.trim());
+      console.log('[ContactForm] Done — showing success state.');
+      setSubmittedName(payload.name);
       setValues(initialValues);
       setErrors({});
-      setEmailWarning(Boolean(data.emailWarning));
       setStatus('success');
-    } catch {
+    } catch (err) {
+      console.error('[ContactForm] Unexpected form error:', err);
       setStatus('error');
-      setSubmitError('Network error while sending your request. Please try again.');
+      setSubmitError('Something went wrong. Please try again.');
+    } finally {
+      submittingRef.current = false;
     }
   };
 
@@ -174,13 +222,13 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
               <Heading id="contact-heading">Tell us what you want to build or maintain.</Heading>
               <p className="text-sand/78">
                 Share your contact details and a short note about your app, website, or idea. We
-                save your request securely and follow up with clear next steps.
+                will review your request and follow up with clear next steps.
               </p>
 
               <div className="mt-2 grid gap-3 border-t border-sand/18 pt-[18px]">
                 <div className="grid gap-0.5">
                   <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-lime">
-                    Email (placeholder)
+                    Email
                   </span>
                   <a
                     className="text-[0.96rem] text-sand hover:text-lime"
@@ -216,11 +264,8 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                 >
                   <h3>Request received</h3>
                   <p className="text-ink/72">
-                    Thanks, {submittedName}. Your project request has been saved and our team will
-                    get back to you soon.
-                    {emailWarning
-                      ? ' (Your request is safely stored; email confirmation is temporarily delayed.)'
-                      : ' A confirmation email has been sent to your inbox.'}
+                    Thanks, {submittedName}. We received your project request and will get back to
+                    you soon.
                   </p>
                   <div className="mt-1 flex flex-wrap gap-3">
                     <button
@@ -229,7 +274,6 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                       onClick={() => {
                         setValues(initialValues);
                         setErrors({});
-                        setEmailWarning(false);
                         setStatus('idle');
                       }}
                     >
@@ -241,20 +285,22 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                 </div>
               ) : (
                 <>
-                  {/* Honeypot field — hidden from humans and screen readers */}
+                  {/* Honeypot field — non-standard name to prevent browser/password-manager autofill */}
                   <div
                     className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden"
                     aria-hidden="true"
                   >
-                    <label htmlFor="contact-website">Website</label>
+                    <label htmlFor="contact-fax-ext-hp">Leave empty</label>
                     <input
-                      id="contact-website"
-                      name="website"
+                      id="contact-fax-ext-hp"
+                      name="fax_ext_hp"
                       type="text"
                       tabIndex={-1}
-                      autoComplete="off"
-                      value={values.website}
-                      onChange={(e) => setValues({ ...values, website: e.target.value })}
+                      autoComplete="new-password"
+                      data-lpignore="true"
+                      data-1p-ignore="true"
+                      value={values.fax_ext_hp}
+                      onChange={(e) => setValues({ ...values, fax_ext_hp: e.target.value })}
                     />
                   </div>
 
@@ -365,38 +411,32 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
 
                     <div className="grid content-start gap-1.5">
                       <label
+                        id="contact-project-type-label"
                         htmlFor="contact-project-type"
                         className="text-[0.86rem] font-semibold text-ink"
                       >
                         Project type
                       </label>
-                      <select
+                      <CustomSelect
                         id="contact-project-type"
                         name="projectType"
-                        className={inputClasses}
-                        disabled={isSubmitting}
+                        labelId="contact-project-type-label"
+                        options={projectTypes}
                         value={values.projectType}
-                        onChange={(e) => {
-                          setValues({ ...values, projectType: e.target.value });
+                        placeholder="Select project type"
+                        disabled={isSubmitting}
+                        required
+                        invalid={Boolean(errors.projectType)}
+                        describedBy={
+                          errors.projectType ? 'contact-project-type-error' : undefined
+                        }
+                        onChange={(nextValue) => {
+                          setValues({ ...values, projectType: nextValue });
                           if (errors.projectType) {
                             setErrors((prev) => ({ ...prev, projectType: undefined }));
                           }
                         }}
-                        aria-invalid={Boolean(errors.projectType)}
-                        aria-describedby={
-                          errors.projectType ? 'contact-project-type-error' : undefined
-                        }
-                        required
-                      >
-                        <option value="" disabled>
-                          Select project type
-                        </option>
-                        {projectTypes.map((type) => (
-                          <option key={type} value={type}>
-                            {type}
-                          </option>
-                        ))}
-                      </select>
+                      />
                       {errors.projectType ? (
                         <span
                           id="contact-project-type-error"
@@ -448,10 +488,10 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group inline-flex w-full cursor-pointer rounded-full border-0 bg-transparent p-0 disabled:cursor-not-allowed"
+                    className="group relative z-10 inline-flex w-full cursor-pointer rounded-full border-0 bg-transparent p-0 disabled:cursor-not-allowed"
                   >
                     <span className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent bg-deep-green px-6 py-[13px] text-[0.95rem] font-semibold text-sand transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:bg-ink group-disabled:translate-y-0 group-disabled:opacity-70 motion-reduce:transition-none">
-                      {isSubmitting ? 'Sending request...' : primaryCtaLabel}
+                      {isSubmitting ? 'Sending...' : primaryCtaLabel}
                     </span>
                   </button>
                 </>
