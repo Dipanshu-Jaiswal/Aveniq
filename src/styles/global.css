@@ -27,6 +27,7 @@
       opacity: 0;
       transform: translateY(22px);
     }
+
     to {
       opacity: 1;
       transform: none;
@@ -34,11 +35,13 @@
   }
 
   @keyframes pulseDot {
+
     0%,
     100% {
       transform: scale(1);
       opacity: 1;
     }
+
     50% {
       transform: scale(1.35);
       opacity: 0.65;
@@ -49,6 +52,7 @@
     from {
       transform: translateX(0);
     }
+
     to {
       transform: translateX(-50%);
     }
@@ -112,6 +116,7 @@
 }
 
 @layer components {
+
   /* Pseudo-element patterns & reusable surfaces */
   .site-container {
     width: min(1160px, calc(100% - 32px));
@@ -169,19 +174,19 @@
     mask-image: radial-gradient(circle at 70% 40%, black, transparent 78%);
   }
 
-  .hero-copy-stagger > * {
+  .hero-copy-stagger>* {
     animation: var(--animate-hero-rise);
   }
 
-  .hero-copy-stagger > *:nth-child(2) {
+  .hero-copy-stagger>*:nth-child(2) {
     animation-delay: 0.08s;
   }
 
-  .hero-copy-stagger > *:nth-child(3) {
+  .hero-copy-stagger>*:nth-child(3) {
     animation-delay: 0.16s;
   }
 
-  .hero-copy-stagger > *:nth-child(4) {
+  .hero-copy-stagger>*:nth-child(4) {
     animation-delay: 0.24s;
   }
 
@@ -272,14 +277,222 @@
     stroke-width: 3.5;
   }
 
-  .zigzag-cursor-halo {
-    fill: rgba(198, 243, 107, 0.42);
+  /* Solid circular character-scene timeline pointer (80px desktop / 56px mobile) */
+  .timeline-orb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 6;
+    width: 80px;
+    height: 80px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    will-change: transform;
+    background: var(--color-deep-green);
+    border: 2.5px solid var(--color-lime);
+    box-shadow:
+      inset 0 2px 6px rgba(245, 238, 223, 0.25),
+      inset 0 -8px 14px rgba(8, 22, 24, 0.55),
+      0 12px 26px -8px rgba(15, 42, 46, 0.55),
+      0 0 18px rgba(198, 243, 107, 0.4);
   }
 
-  .zigzag-cursor-core {
-    fill: var(--color-lime);
-    stroke: var(--color-teal);
-    stroke-width: 2.5;
+  .timeline-orb-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    border: 2px solid rgba(198, 243, 107, 0.85);
+    pointer-events: none;
+    animation: orbRingPulse 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .timeline-scene-stack {
+    position: relative;
+    width: 60px;
+    height: 60px;
+  }
+
+  .timeline-scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(0.84);
+    transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .timeline-scene.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .scene-svg {
+    width: 60px;
+    height: 60px;
+    display: block;
+  }
+
+  /* 01 Idea */
+  .scene-bubble-1 { animation: sceneBubblePop 2.4s ease-in-out infinite; }
+  .scene-bubble-2 { animation: sceneBubblePop 2.4s ease-in-out 0.3s infinite; }
+  .scene-idea-bulb { transform-origin: 49px 14px; animation: sceneBulbAppear 2.4s ease-in-out infinite; }
+  .scene-bulb-halo { animation: sceneHaloPulse 2.4s ease-in-out infinite; }
+
+  /* 02 Plan */
+  .scene-line-1,
+  .scene-line-2,
+  .scene-line-3 {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+  }
+  .scene-tick-1,
+  .scene-tick-2,
+  .scene-tick-3 {
+    stroke-dasharray: 10;
+    stroke-dashoffset: 10;
+  }
+  .scene-line-1 { animation: sceneWrite 3s ease-in-out 0s infinite; }
+  .scene-tick-1 { animation: sceneTick 3s ease-in-out 0.3s infinite; }
+  .scene-line-2 { animation: sceneWrite 3s ease-in-out 0.7s infinite; }
+  .scene-tick-2 { animation: sceneTick 3s ease-in-out 1s infinite; }
+  .scene-line-3 { animation: sceneWrite 3s ease-in-out 1.4s infinite; }
+  .scene-tick-3 { animation: sceneTick 3s ease-in-out 1.7s infinite; }
+
+  /* 03 Design */
+  .scene-wire-frame {
+    stroke-dasharray: 152;
+    stroke-dashoffset: 152;
+    animation: sceneWireFrame 3.2s ease-in-out infinite;
+  }
+  .scene-wire-bar {
+    stroke-dasharray: 44;
+    stroke-dashoffset: 44;
+    animation: sceneWireSub 3.2s ease-in-out 0.25s infinite;
+  }
+  .scene-wire-box {
+    stroke-dasharray: 58;
+    stroke-dashoffset: 58;
+    animation: sceneWireSub 3.2s ease-in-out 0.5s infinite;
+  }
+  .scene-wire-line-1,
+  .scene-wire-line-2,
+  .scene-wire-line-3 {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    animation: sceneWrite 3.2s ease-in-out 0.8s infinite;
+  }
+  .scene-pencil { animation: scenePencilDraw 3.2s ease-in-out infinite; }
+
+  /* 04 Develop */
+  .scene-code-1 {
+    stroke-dasharray: 22;
+    stroke-dashoffset: 22;
+    animation: sceneType 2.8s steps(10, end) 0s infinite;
+  }
+  .scene-code-2 {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+    animation: sceneType 2.8s steps(12, end) 0.45s infinite;
+  }
+  .scene-code-3 {
+    stroke-dasharray: 18;
+    stroke-dashoffset: 18;
+    animation: sceneType 2.8s steps(8, end) 0.9s infinite;
+  }
+  .scene-cursor { animation: orbCursorBlink 0.9s steps(2, start) infinite; }
+
+  /* 05 Launch */
+  .scene-flame { transform-origin: 32px 39px; animation: orbFlameFlicker 0.22s ease-in-out infinite alternate; }
+  .scene-smoke-1 { animation: sceneSmoke 1.4s ease-out 0s infinite; }
+  .scene-smoke-2 { animation: sceneSmoke 1.4s ease-out 0.35s infinite; }
+  .scene-smoke-3 { animation: sceneSmoke 1.4s ease-out 0.7s infinite; }
+
+  /* 06 Maintain */
+  .scene-gear-cw { transform-origin: 48px 43px; animation: orbGearSpin 6s linear infinite; }
+  .scene-gear-ccw { transform-origin: 17px 20px; animation: orbGearSpinReverse 5.5s linear infinite; }
+
+  @keyframes orbRingPulse {
+    from { opacity: 0.9; transform: scale(0.94); }
+    to { opacity: 0; transform: scale(1.36); }
+  }
+  @keyframes sceneBubblePop {
+    0%, 100% { opacity: 0.2; transform: translateY(2px) scale(0.8); }
+    35%, 75% { opacity: 1; transform: translateY(-1px) scale(1); }
+  }
+  @keyframes sceneBulbAppear {
+    0%, 15% { opacity: 0.25; transform: scale(0.75); }
+    45%, 82% { opacity: 1; transform: scale(1.06); }
+    100% { opacity: 0.25; transform: scale(0.75); }
+  }
+  @keyframes sceneHaloPulse {
+    0%, 100% { opacity: 0.14; }
+    50% { opacity: 0.42; }
+  }
+  @keyframes sceneWrite {
+    0% { stroke-dashoffset: 16; }
+    30%, 82% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 16; }
+  }
+  @keyframes sceneTick {
+    0% { stroke-dashoffset: 10; }
+    25%, 82% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 10; }
+  }
+  @keyframes sceneWireFrame {
+    0% { stroke-dashoffset: 152; }
+    32%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 152; }
+  }
+  @keyframes sceneWireSub {
+    0% { stroke-dashoffset: 58; }
+    35%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 58; }
+  }
+  @keyframes scenePencilDraw {
+    0% { transform: translate(-14px, 12px); }
+    25% { transform: translate(0px, -1px); }
+    50% { transform: translate(-8px, 16px); }
+    75% { transform: translate(4px, 10px); }
+    100% { transform: translate(-14px, 12px); }
+  }
+  @keyframes sceneType {
+    0% { stroke-dashoffset: 26; }
+    42%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 26; }
+  }
+  @keyframes sceneSmoke {
+    0% { opacity: 0.7; transform: translateY(0) scale(0.75); }
+    100% { opacity: 0; transform: translateY(9px) scale(1.45); }
+  }
+  @keyframes orbCursorBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes orbFlameFlicker {
+    from { transform: scaleY(0.84) scaleX(0.94); opacity: 0.85; }
+    to { transform: scaleY(1.18) scaleX(1.06); opacity: 1; }
+  }
+  @keyframes orbGearSpin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes orbGearSpinReverse {
+    to { transform: rotate(-360deg); }
+  }
+
+  @media (max-width: 720px) {
+    .timeline-orb {
+      width: 56px;
+      height: 56px;
+    }
+
+    .timeline-scene-stack,
+    .scene-svg {
+      width: 42px;
+      height: 42px;
+    }
   }
 
   .zigzag-item.is-left .zigzag-node {
@@ -510,7 +723,7 @@
     transition: none;
   }
 
-  .hero-copy-stagger > *,
+  .hero-copy-stagger>*,
   .workflow-anim,
   .live-dot-anim,
   .marquee-track {
@@ -539,5 +752,56 @@
 
   .orbit-pulse {
     display: none;
+  }
+
+  .timeline-orb-ring,
+  .timeline-scene,
+  .scene-bubble-1,
+  .scene-bubble-2,
+  .scene-idea-bulb,
+  .scene-bulb-halo,
+  .scene-line-1,
+  .scene-line-2,
+  .scene-line-3,
+  .scene-tick-1,
+  .scene-tick-2,
+  .scene-tick-3,
+  .scene-wire-frame,
+  .scene-wire-bar,
+  .scene-wire-box,
+  .scene-wire-line-1,
+  .scene-wire-line-2,
+  .scene-wire-line-3,
+  .scene-pencil,
+  .scene-code-1,
+  .scene-code-2,
+  .scene-code-3,
+  .scene-cursor,
+  .scene-flame,
+  .scene-smoke-1,
+  .scene-smoke-2,
+  .scene-smoke-3,
+  .scene-gear-cw,
+  .scene-gear-ccw {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .scene-line-1,
+  .scene-line-2,
+  .scene-line-3,
+  .scene-tick-1,
+  .scene-tick-2,
+  .scene-tick-3,
+  .scene-wire-frame,
+  .scene-wire-bar,
+  .scene-wire-box,
+  .scene-wire-line-1,
+  .scene-wire-line-2,
+  .scene-wire-line-3,
+  .scene-code-1,
+  .scene-code-2,
+  .scene-code-3 {
+    stroke-dashoffset: 0 !important;
   }
 }

@@ -10,9 +10,9 @@ create table if not exists public.project_requests (
   created_at timestamptz not null default now()
 );
 
-create index if not exists idx_project_requests_ip_created_at
-  on public.project_requests (ip_address, created_at desc);
+create index if not exists idx_project_requests_email_created_at
+  on public.project_requests (email, created_at desc);
 
 -- Keep Row Level Security enabled with NO public policies.
--- Only the Edge Function using the service role / secret key can insert or read rows.
+-- Only the Edge Function using the secret key can insert or read rows.
 alter table public.project_requests enable row level security;

@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
 import Reveal from '../common/Reveal';
-import TurnstileWidget from '../common/TurnstileWidget';
 import { getSupabaseClient } from '../../lib/supabase';
 import { brand, primaryCtaLabel, projectTypes } from '../../constants/content';
 
@@ -23,7 +22,6 @@ interface FormErrors {
   phone?: string;
   projectType?: string;
   description?: string;
-  turnstile?: string;
 }
 
 interface SubmitResponse {
@@ -54,13 +52,10 @@ const textareaClasses =
 
 export default function ContactSection({ headingLevel = 'h2' }: ContactSectionProps) {
   const Heading = headingLevel;
-  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
   const [values, setValues] = useState<FormValues>(initialValues);
   const [submittedName, setSubmittedName] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [turnstileToken, setTurnstileToken] = useState('');
-  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [emailWarning, setEmailWarning] = useState(false);
@@ -93,15 +88,7 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
     } else if (description.length > 4000) {
       nextErrors.description = 'Keep description under 4000 characters.';
     }
-    if (turnstileSiteKey && !turnstileToken) {
-      nextErrors.turnstile = 'Please complete the CAPTCHA verification.';
-    }
     return nextErrors;
-  };
-
-  const resetCaptcha = () => {
-    setTurnstileToken('');
-    setTurnstileResetKey((prev) => prev + 1);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -115,10 +102,10 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
     }
 
     const supabase = getSupabaseClient();
-    if (!supabase || !turnstileSiteKey) {
+    if (!supabase) {
       setStatus('error');
       setSubmitError(
-        'Contact form is not connected yet. Add VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, and VITE_TURNSTILE_SITE_KEY in .env.'
+        'Contact form is not connected yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.'
       );
       return;
     }
@@ -134,7 +121,6 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
           projectType: values.projectType,
           description: values.description.trim(),
           website: values.website,
-          turnstileToken,
         },
       });
 
@@ -151,7 +137,6 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
         }
         setStatus('error');
         setSubmitError(message);
-        resetCaptcha();
         return;
       }
 
@@ -161,7 +146,6 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
         }
         setStatus('error');
         setSubmitError(data?.error ?? 'Could not submit your request. Please try again.');
-        resetCaptcha();
         return;
       }
 
@@ -170,11 +154,9 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
       setErrors({});
       setEmailWarning(Boolean(data.emailWarning));
       setStatus('success');
-      resetCaptcha();
     } catch {
       setStatus('error');
       setSubmitError('Network error while sending your request. Please try again.');
-      resetCaptcha();
     }
   };
 
@@ -308,7 +290,10 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                         required
                       />
                       {errors.name ? (
-                        <span id="contact-name-error" className="text-[0.78rem] font-medium leading-snug text-error">
+                        <span
+                          id="contact-name-error"
+                          className="text-[0.78rem] font-medium leading-snug text-error"
+                        >
                           {errors.name}
                         </span>
                       ) : null}
@@ -336,7 +321,10 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                         required
                       />
                       {errors.email ? (
-                        <span id="contact-email-error" className="text-[0.78rem] font-medium leading-snug text-error">
+                        <span
+                          id="contact-email-error"
+                          className="text-[0.78rem] font-medium leading-snug text-error"
+                        >
                           {errors.email}
                         </span>
                       ) : null}
@@ -366,7 +354,10 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                         required
                       />
                       {errors.phone ? (
-                        <span id="contact-phone-error" className="text-[0.78rem] font-medium leading-snug text-error">
+                        <span
+                          id="contact-phone-error"
+                          className="text-[0.78rem] font-medium leading-snug text-error"
+                        >
                           {errors.phone}
                         </span>
                       ) : null}
@@ -451,36 +442,6 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
                       >
                         {errors.description}
                       </span>
-                    ) : null}
-                  </div>
-
-                  <div className="grid gap-1.5">
-                    <TurnstileWidget
-                      siteKey={turnstileSiteKey}
-                      resetKey={turnstileResetKey}
-                      onVerify={(token) => {
-                        setTurnstileToken(token);
-                        setErrors((prev) => ({ ...prev, turnstile: undefined }));
-                      }}
-                      onExpire={() => setTurnstileToken('')}
-                      onError={() => {
-                        setTurnstileToken('');
-                        setErrors((prev) => ({
-                          ...prev,
-                          turnstile: 'CAPTCHA failed to load. Please refresh and try again.',
-                        }));
-                      }}
-                    />
-                    {errors.turnstile ? (
-                      <span className="text-[0.78rem] font-medium text-error">
-                        {errors.turnstile}
-                      </span>
-                    ) : null}
-                    {!turnstileSiteKey ? (
-                      <p className="font-mono text-[0.72rem] text-ink/52">
-                        Configure VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, and
-                        VITE_TURNSTILE_SITE_KEY in .env to enable live submissions.
-                      </p>
                     ) : null}
                   </div>
 

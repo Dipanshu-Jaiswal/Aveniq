@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SCROLL_RESTORED_EVENT } from './ScrollRestoration';
+import TimelinePointer from './TimelinePointer';
 
 export interface TimelineStep {
   number: string;
@@ -21,18 +22,23 @@ export default function ZigzagTimeline({
   const svgRef = useRef<SVGSVGElement>(null);
   const basePathRef = useRef<SVGPathElement>(null);
   const activePathRef = useRef<SVGPathElement>(null);
-  const cursorRef = useRef<SVGGElement>(null);
+  const pointerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const lastStepRef = useRef<string>(steps[0]?.number ?? '01');
+  const lastRocketTiltRef = useRef<number>(0);
+
+  const [activeStep, setActiveStep] = useState<string>(steps[0]?.number ?? '01');
+  const [rocketTiltDeg, setRocketTiltDeg] = useState<number>(0);
 
   useEffect(() => {
     const container = containerRef.current;
     const svg = svgRef.current;
     const basePath = basePathRef.current;
     const activePath = activePathRef.current;
-    const cursor = cursorRef.current;
+    const pointer = pointerRef.current;
 
-    if (!container || !svg || !basePath || !activePath || !cursor || steps.length === 0) {
+    if (!container || !svg || !basePath || !activePath || !pointer || steps.length === 0) {
       return;
     }
 
@@ -51,13 +57,44 @@ export default function ZigzagTimeline({
       }
       lastProgress = progress;
 
+      let currentIndex = 0;
+      for (let i = 0; i < nodeProgress.length; i += 1) {
+        const threshold = nodeProgress[i] ?? 0;
+        if (reducedMotion || progress >= threshold - 0.008) {
+          currentIndex = i;
+        }
+      }
+
+      const nextStepNumber = steps[currentIndex]?.number ?? '01';
+      if (nextStepNumber !== lastStepRef.current) {
+        lastStepRef.current = nextStepNumber;
+        setActiveStep(nextStepNumber);
+      }
+
       if (totalLength > 0) {
         activePath.style.strokeDasharray = `${totalLength}`;
         activePath.style.strokeDashoffset = `${totalLength * (1 - progress)}`;
 
-        const point = activePath.getPointAtLength(totalLength * progress);
-        cursor.setAttribute('transform', `translate(${point.x}, ${point.y})`);
-        cursor.style.opacity = '1';
+        const dist = totalLength * progress;
+        const point = activePath.getPointAtLength(dist);
+        pointer.style.transform = `translate3d(${point.x.toFixed(1)}px, ${point.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        pointer.style.opacity = '1';
+
+        // Tilt only the rocket (step 05) in the direction of the path
+        if (nextStepNumber === '05') {
+          const sampleBack = activePath.getPointAtLength(Math.max(0, dist - 8));
+          const sampleAhead = activePath.getPointAtLength(Math.min(totalLength, dist + 8));
+          const dx = sampleAhead.x - sampleBack.x;
+          const dy = sampleAhead.y - sampleBack.y;
+          if (Math.hypot(dx, dy) > 0.1) {
+            const deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+            const clamped = Math.max(-55, Math.min(55, deg - 180));
+            if (Math.abs(clamped - lastRocketTiltRef.current) > 2) {
+              lastRocketTiltRef.current = clamped;
+              setRocketTiltDeg(clamped);
+            }
+          }
+        }
       }
 
       stepRefs.current.forEach((stepEl, index) => {
@@ -192,16 +229,6 @@ export default function ZigzagTimeline({
         aria-hidden="true"
         focusable="false"
       >
-        <defs>
-          <filter id="zigzag-cursor-glow" x="-120%" y="-120%" width="340%" height="340%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
         <path
           ref={basePathRef}
           className="zigzag-path-base"
@@ -216,15 +243,13 @@ export default function ZigzagTimeline({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <g
-          ref={cursorRef}
-          style={{ opacity: 0 }}
-          filter="url(#zigzag-cursor-glow)"
-        >
-          <circle r="13" className="zigzag-cursor-halo" />
-          <circle r="7" className="zigzag-cursor-core" />
-        </g>
       </svg>
+
+      <TimelinePointer
+        ref={pointerRef}
+        activeStep={activeStep}
+        rocketTiltDeg={rocketTiltDeg}
+      />
 
       <ol
         className="relative z-[2] m-0 grid list-none gap-5 p-0 min-[721px]:gap-7"
