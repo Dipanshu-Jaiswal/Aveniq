@@ -25,7 +25,7 @@ export default function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
           className={`relative grid h-[220px] place-items-center overflow-hidden border-b border-ink/14 ${coverBgClass} ${coverPadClass}`}
         >
           {project.status ? (
-            <span className="absolute right-3.5 top-3.5 z-[2] rounded-full bg-lime px-2.5 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.06em] text-ink">
+            <span className="absolute right-3.5 top-3.5 z-[2] rounded-full bg-beige px-2.5 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.06em] text-ink shadow-soft">
               {project.status}
             </span>
           ) : null}
@@ -41,18 +41,18 @@ export default function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
             <div className="relative z-[1] grid justify-items-center gap-2 text-center" aria-hidden="true">
               {project.coverVariant === 'edtech' ? (
                 <div className="mb-1 flex w-[min(210px,100%)] items-center gap-3 rounded-[14px] border border-sand/22 bg-sand/10 px-4 py-3 backdrop-blur-[6px]">
-                  <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px] bg-lime text-ink">
+                  <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px] bg-beige text-ink">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M8 5.5v13l10-6.5L8 5.5Z" />
                     </svg>
                   </span>
                   <div className="grid flex-1 gap-1.5">
                     <span className="block h-1.5 w-full rounded-full bg-sand/42" />
-                    <span className="block h-1.5 w-[62%] rounded-full bg-lime/72" />
+                    <span className="block h-1.5 w-[62%] rounded-full bg-beige/72" />
                   </div>
                 </div>
               ) : (
-                <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-lime text-[1.35rem] font-bold text-ink shadow-[0_12px_28px_-12px_rgba(198,243,107,0.65)]">
+                <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-beige text-[1.35rem] font-bold text-ink shadow-soft">
                   {monogram}
                 </span>
               )}

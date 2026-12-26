@@ -236,9 +236,9 @@ export default function CustomSelect({
         disabled={disabled}
         onClick={() => (isOpen ? closeMenu(false) : openMenu())}
         onKeyDown={handleKeyDown}
-        className={`flex h-[46px] w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] border bg-surface-input px-3.5 py-2.5 text-left text-[0.94rem] transition-[border-color,box-shadow] duration-200 ease-out focus-visible:border-deep-green focus-visible:shadow-[0_0_0_3px_rgba(198,243,107,0.45)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none ${
+        className={`flex h-[46px] w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] border bg-surface-input px-3.5 py-2.5 text-left text-[0.94rem] transition-[border-color,box-shadow] duration-200 ease-out focus-visible:border-teal focus-visible:shadow-[0_0_0_3px_rgba(15,107,102,0.2)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none ${
           isOpen
-            ? 'border-deep-green shadow-[0_0_0_3px_rgba(198,243,107,0.45)]'
+            ? 'border-teal shadow-[0_0_0_3px_rgba(15,107,102,0.2)]'
             : 'border-ink/24'
         }`}
       >
@@ -314,7 +314,7 @@ export default function CustomSelect({
                     viewBox="0 0 24 24"
                     fill="none"
                     aria-hidden="true"
-                    className="shrink-0 text-lime"
+                    className="shrink-0 text-beige"
                   >
                     <path
                       d="M5 12.5l4.5 4.5L19 7.5"

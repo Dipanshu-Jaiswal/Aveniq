@@ -17,7 +17,7 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   const Heading = as;
   const eyebrowClass = dark
-    ? 'eyebrow-pill eyebrow-pill-dark text-lime bg-ink/45 border-lime/30'
+    ? 'eyebrow-pill eyebrow-pill-dark text-beige bg-ink/45 border-beige/30'
     : 'eyebrow-pill text-deep-green bg-sand/85 border-ink/14';
 
   return (

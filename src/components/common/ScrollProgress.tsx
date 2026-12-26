@@ -19,7 +19,7 @@ export default function ScrollProgress() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-deep-green to-lime"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-deep-green to-teal"
       aria-hidden="true"
       style={{ transform: `scaleX(${progress})` }}
     />

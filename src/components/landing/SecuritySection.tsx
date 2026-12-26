@@ -69,7 +69,7 @@ export default function SecuritySection() {
             <Reveal key={item.id} delay={index * 65}>
               <div className="group h-full">
                 <article className="flex h-full flex-col gap-3 rounded-[20px] border border-ink/14 bg-sand p-6 shadow-[0_8px_24px_-18px_rgba(15,42,46,0.2)] transition-transform duration-250 ease-out group-hover:-translate-y-1 group-hover:border-deep-green motion-reduce:transition-none">
-                  <div className="grid h-10 w-10 place-items-center rounded-[11px] bg-deep-green text-lime">
+                  <div className="grid h-10 w-10 place-items-center rounded-[11px] bg-deep-green text-beige">
                     <SecurityIcon id={item.id} />
                   </div>
                   <h3>{item.title}</h3>

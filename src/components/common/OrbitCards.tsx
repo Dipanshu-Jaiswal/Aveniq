@@ -339,7 +339,7 @@ export default function OrbitCards({
       {/* Central Hub (Aveniq icon) */}
       <div
         ref={hubRef}
-        className="orbit-hub z-[3] grid h-[92px] w-[92px] place-items-center rounded-[26px] border-2 border-lime/45 bg-deep-green shadow-[0_18px_38px_-16px_rgba(15,42,46,0.55)]"
+        className="orbit-hub z-[3] grid h-[92px] w-[92px] place-items-center rounded-[26px] border-2 border-beige/45 bg-deep-green shadow-[0_18px_38px_-16px_rgba(15,42,46,0.55)]"
         aria-hidden="true"
       >
         <svg
@@ -355,7 +355,7 @@ export default function OrbitCards({
           <g fill="none" stroke="#E8DCC4" strokeWidth="12" strokeLinecap="round">
             <path d="M32 98 56 36M72 48 96 98M42 76 82 70" />
           </g>
-          <circle cx="64" cy="24" r="9" fill="#C6F36B" />
+          <circle cx="64" cy="24" r="9" fill="#E8DCC4" />
         </svg>
       </div>
 

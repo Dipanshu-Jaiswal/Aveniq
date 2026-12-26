@@ -278,9 +278,6 @@ export default function ZigzagTimeline({
 
               <div className="zigzag-card-wrap group h-full">
                 <article className="zigzag-card flex h-full flex-col gap-3.5 rounded-[20px] border border-ink/14 border-t-[3px] border-t-ink/14 bg-sand p-[clamp(22px,3vw,30px)] opacity-72 shadow-[0_8px_24px_-18px_rgba(15,42,46,0.25)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none">
-                  <span className="process-num w-fit rounded-full bg-lime px-2.5 py-1 font-mono text-[0.84rem] font-medium text-deep-green">
-                    {step.number}
-                  </span>
                   <h3>{step.title}</h3>
                   <p className="text-[0.95rem] text-ink/72">{step.summary}</p>
                   {step.output ? (

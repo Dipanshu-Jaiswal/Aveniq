@@ -30,11 +30,11 @@ function FounderCard({ founder, delay }: { founder: Founder; delay: number }) {
               />
             ) : (
               <div
-                className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_75%_20%,rgba(198,243,107,0.22),transparent_48%),linear-gradient(145deg,#173d32_0%,#0f2a2e_100%)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
+                className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_75%_20%,rgba(232,220,196,0.16),transparent_48%),linear-gradient(145deg,var(--color-deep-green)_0%,var(--color-ink)_100%)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
                 role="img"
                 aria-label={`${founder.name} initials avatar`}
               >
-                <span className="font-sans text-[clamp(3.2rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.03em] text-lime">
+                <span className="font-sans text-[clamp(3.2rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.03em] text-beige">
                   {getInitials(founder.name)}
                 </span>
               </div>
@@ -45,7 +45,7 @@ function FounderCard({ founder, delay }: { founder: Founder; delay: number }) {
         {/* Details column */}
         <div className="grid content-start gap-4 text-center min-[761px]:text-left">
           <div className="grid justify-items-center gap-1.5 min-[761px]:justify-items-start">
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-lime px-3 py-1 font-mono text-[0.74rem] font-medium uppercase tracking-[0.06em] text-ink">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-teal px-3 py-1 font-mono text-[0.74rem] font-medium uppercase tracking-[0.06em] text-sand">
               {founder.role}
             </span>
             <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold tracking-[-0.02em] text-deep-green">

@@ -25,10 +25,10 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
           <circle cx="47.5" cy="15.5" r="3" fill="#E8DCC4" className="scene-bubble-2" />
           {/* Glowing light bulb */}
           <g className="scene-idea-bulb">
-            <circle cx="49" cy="14" r="9.5" fill="#C6F36B" className="scene-bulb-halo" />
+            <circle cx="49" cy="14" r="9.5" fill="#E8DCC4" className="scene-bulb-halo" />
             <path
               d="M49 7a5.2 5.2 0 0 0-3.2 9.2c.5.4.8 1 .9 1.6h4.6c.1-.6.4-1.2.9-1.6A5.2 5.2 0 0 0 49 7Z"
-              fill="#C6F36B"
+              fill="#E8DCC4"
               stroke="#173D32"
               strokeWidth="1.2"
             />
@@ -60,13 +60,13 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
             fill="#E8DCC4"
           />
           {/* Row 1 */}
-          <path d="M20.5 25.5l2.2 2.2 3.8-4" stroke="#C6F36B" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="scene-tick-1" />
+          <path d="M20.5 25.5l2.2 2.2 3.8-4" stroke="#E8DCC4" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="scene-tick-1" />
           <line x1="30" y1="25.5" x2="44" y2="25.5" stroke="#E8DCC4" strokeWidth="2.4" strokeLinecap="round" className="scene-line-1" />
           {/* Row 2 */}
-          <path d="M20.5 35.5l2.2 2.2 3.8-4" stroke="#C6F36B" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="scene-tick-2" />
+          <path d="M20.5 35.5l2.2 2.2 3.8-4" stroke="#E8DCC4" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="scene-tick-2" />
           <line x1="30" y1="35.5" x2="44" y2="35.5" stroke="#E8DCC4" strokeWidth="2.4" strokeLinecap="round" className="scene-line-2" />
           {/* Row 3 */}
-          <path d="M20.5 45.5l2.2 2.2 3.8-4" stroke="#C6F36B" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="scene-tick-3" />
+          <path d="M20.5 45.5l2.2 2.2 3.8-4" stroke="#E8DCC4" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="scene-tick-3" />
           <line x1="30" y1="45.5" x2="41" y2="45.5" stroke="#E8DCC4" strokeWidth="2.4" strokeLinecap="round" className="scene-line-3" />
         </svg>
       );
@@ -87,13 +87,13 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
             className="scene-wire-frame"
           />
           <line x1="10" y1="24" x2="52" y2="24" stroke="#E8DCC4" strokeWidth="2" className="scene-wire-bar" />
-          <rect x="15" y="29" width="14" height="14" rx="2" stroke="#C6F36B" strokeWidth="2" className="scene-wire-box" />
+          <rect x="15" y="29" width="14" height="14" rx="2" stroke="#E8DCC4" strokeWidth="2" className="scene-wire-box" />
           <line x1="33" y1="31" x2="47" y2="31" stroke="#E8DCC4" strokeWidth="2" strokeLinecap="round" className="scene-wire-line-1" />
           <line x1="33" y1="37" x2="45" y2="37" stroke="#E8DCC4" strokeWidth="2" strokeLinecap="round" className="scene-wire-line-2" />
-          <line x1="33" y1="42" x2="42" y2="42" stroke="#C6F36B" strokeWidth="2" strokeLinecap="round" className="scene-wire-line-3" />
+          <line x1="33" y1="42" x2="42" y2="42" stroke="#E8DCC4" strokeWidth="2" strokeLinecap="round" className="scene-wire-line-3" />
           {/* Moving pencil */}
           <g className="scene-pencil">
-            <path d="M39 11l6 6-14 14-7 1 1-7L39 11Z" fill="#C6F36B" stroke="#0F2A2E" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M39 11l6 6-14 14-7 1 1-7L39 11Z" fill="#E8DCC4" stroke="#0F2A2E" strokeWidth="1.4" strokeLinejoin="round" />
             <path d="M36 14l6 6" stroke="#173D32" strokeWidth="1.5" />
           </g>
         </svg>
@@ -108,10 +108,10 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
           {/* Laptop base */}
           <path d="M7 43h50l-3.5 5.5H10.5L7 43Z" fill="#E8DCC4" />
           {/* Typing code lines */}
-          <line x1="17" y1="21" x2="36" y2="21" stroke="#C6F36B" strokeWidth="2.2" strokeLinecap="round" className="scene-code-1" />
+          <line x1="17" y1="21" x2="36" y2="21" stroke="#E8DCC4" strokeWidth="2.2" strokeLinecap="round" className="scene-code-1" />
           <line x1="21" y1="27" x2="45" y2="27" stroke="#E8DCC4" strokeWidth="2.2" strokeLinecap="round" className="scene-code-2" />
-          <line x1="21" y1="33" x2="38" y2="33" stroke="#C6F36B" strokeWidth="2.2" strokeLinecap="round" className="scene-code-3" />
-          <line x1="41" y1="33" x2="45" y2="33" stroke="#C6F36B" strokeWidth="2.2" strokeLinecap="round" className="scene-cursor" />
+          <line x1="21" y1="33" x2="38" y2="33" stroke="#E8DCC4" strokeWidth="2.2" strokeLinecap="round" className="scene-code-3" />
+          <line x1="41" y1="33" x2="45" y2="33" stroke="#E8DCC4" strokeWidth="2.2" strokeLinecap="round" className="scene-cursor" />
         </svg>
       );
 
@@ -131,7 +131,7 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
           <circle cx="32" cy="53" r="4.5" fill="#E8DCC4" fillOpacity="0.45" className="scene-smoke-3" />
           {/* Flame */}
           <g className="scene-flame">
-            <path d="M27.5 39L32 51l4.5-12H27.5Z" fill="#C6F36B" />
+            <path d="M27.5 39L32 51l4.5-12H27.5Z" fill="#E8DCC4" />
             <path d="M29.8 39L32 45.5l2.2-6.5h-4.4Z" fill="#F5EEDF" />
           </g>
           {/* Rocket body */}
@@ -141,9 +141,9 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
             stroke="#0F2A2E"
             strokeWidth="1.6"
           />
-          <circle cx="32" cy="25" r="4.2" fill="#173D32" stroke="#C6F36B" strokeWidth="1.8" />
+          <circle cx="32" cy="25" r="4.2" fill="#173D32" stroke="#E8DCC4" strokeWidth="1.8" />
           {/* Fins */}
-          <path d="M23.5 30.5L16.5 38h7M40.5 30.5L47.5 38h-7" fill="#C6F36B" />
+          <path d="M23.5 30.5L16.5 38h7M40.5 30.5L47.5 38h-7" fill="#E8DCC4" />
         </svg>
       );
 
@@ -153,10 +153,10 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
         <svg viewBox="0 0 64 64" className="scene-svg" fill="none" aria-hidden="true">
           {/* Small gear top-left */}
           <g className="scene-gear-ccw">
-            <circle cx="17" cy="20" r="5" stroke="#C6F36B" strokeWidth="2" />
+            <circle cx="17" cy="20" r="5" stroke="#E8DCC4" strokeWidth="2" />
             <path
               d="M17 12.5v2.2M17 25.3v2.2M9.5 20h2.2M22.3 20h2.2M11.7 14.7l1.6 1.6M20.7 23.7l1.6 1.6M22.3 14.7l-1.6 1.6M13.3 23.7l-1.6 1.6"
-              stroke="#C6F36B"
+              stroke="#E8DCC4"
               strokeWidth="1.8"
               strokeLinecap="round"
             />
@@ -181,7 +181,7 @@ function SceneSvg({ step, rocketTiltDeg }: { step: string; rocketTiltDeg: number
           />
           <path
             d="M25.5 31.5l4.5 4.5 8.8-9.5"
-            stroke="#C6F36B"
+            stroke="#E8DCC4"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"

@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-lime">
+            <h3 className="mb-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-beige">
               Studio
             </h3>
             <ul className="m-0 grid list-none gap-2 p-0">
@@ -29,7 +29,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     to={item.hash ? `/${item.hash}` : item.to}
-                    className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-lime motion-reduce:transition-none"
+                    className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-beige motion-reduce:transition-none"
                   >
                     {item.label}
                   </Link>
@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-lime">
+            <h3 className="mb-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-beige">
               Connect
             </h3>
             <ul className="m-0 grid list-none gap-2 p-0">
@@ -48,14 +48,14 @@ export default function Footer() {
                   {'href' in item && item.href ? (
                     <a
                       href={item.href}
-                      className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-lime motion-reduce:transition-none"
+                      className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-beige motion-reduce:transition-none"
                     >
                       {item.label}
                     </a>
                   ) : (
                     <Link
                       to={item.hash ? `/${item.hash}` : item.to ?? '/'}
-                      className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-lime motion-reduce:transition-none"
+                      className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-beige motion-reduce:transition-none"
                     >
                       {item.label}
                     </Link>
@@ -66,14 +66,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-lime">
+            <h3 className="mb-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-beige">
               Contact details
             </h3>
             <ul className="m-0 grid list-none gap-2 p-0">
               <li>
                 <a
                   href={`mailto:${brand.email}`}
-                  className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-lime motion-reduce:transition-none"
+                  className="text-[0.9rem] text-sand/78 transition-colors duration-200 hover:text-beige motion-reduce:transition-none"
                 >
                   {brand.email}
                 </a>

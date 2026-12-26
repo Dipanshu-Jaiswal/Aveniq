@@ -16,7 +16,7 @@ export default function AboutSection() {
               <p className="max-w-[60ch] text-[clamp(1rem,1.4vw,1.1rem)] text-ink/72">
                 {aboutContent.description}
               </p>
-              <p className="rounded-[10px] border border-deep-green/20 bg-lime/25 px-3.5 py-2 font-mono text-[0.76rem] text-deep-green">
+              <p className="rounded-[10px] border border-teal/25 bg-teal/10 px-3.5 py-2 font-mono text-[0.76rem] text-deep-green">
                 {aboutContent.placeholderNote}
               </p>
             </div>

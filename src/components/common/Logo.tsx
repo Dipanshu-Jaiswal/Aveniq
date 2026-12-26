@@ -44,7 +44,7 @@ export default function Logo({ size = 'md', variant = 'light', className = '' }:
         <g fill="none" stroke="#E8DCC4" strokeWidth="12" strokeLinecap="round">
           <path d="M32 98 56 36M72 48 96 98M42 76 82 70" />
         </g>
-        <circle cx="64" cy="24" r="9" fill="#C6F36B" />
+        <circle cx="64" cy="24" r="9" fill="#E8DCC4" />
       </svg>
       <span className="whitespace-nowrap">{brand.name}</span>
     </span>

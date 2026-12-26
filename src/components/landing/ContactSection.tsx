@@ -1,4 +1,5 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import Reveal from '../common/Reveal';
 import CustomSelect from '../common/CustomSelect';
@@ -41,20 +42,30 @@ const PHONE_REGEX = /^[+\d()\s-]{7,25}$/;
 const delay = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
 const inputClasses =
-  'h-[46px] w-full rounded-[10px] border border-ink/24 bg-surface-input px-3.5 py-2.5 text-[0.94rem] text-ink transition-[border-color,box-shadow] duration-200 ease-out focus:border-deep-green focus:shadow-[0_0_0_3px_rgba(198,243,107,0.45)] focus:outline-none disabled:opacity-60 motion-reduce:transition-none';
+  'h-[46px] w-full rounded-[10px] border border-ink/24 bg-surface-input px-3.5 py-2.5 text-[0.94rem] text-ink transition-[border-color,box-shadow] duration-200 ease-out focus:border-teal focus:shadow-[0_0_0_3px_rgba(15,107,102,0.2)] focus:outline-none disabled:opacity-60 motion-reduce:transition-none';
 
 const textareaClasses =
-  'min-h-[112px] w-full resize-y rounded-[10px] border border-ink/24 bg-surface-input px-3.5 py-[11px] text-[0.94rem] text-ink transition-[border-color,box-shadow] duration-200 ease-out focus:border-deep-green focus:shadow-[0_0_0_3px_rgba(198,243,107,0.45)] focus:outline-none disabled:opacity-60 motion-reduce:transition-none';
+  'min-h-[112px] w-full resize-y rounded-[10px] border border-ink/24 bg-surface-input px-3.5 py-[11px] text-[0.94rem] text-ink transition-[border-color,box-shadow] duration-200 ease-out focus:border-teal focus:shadow-[0_0_0_3px_rgba(15,107,102,0.2)] focus:outline-none disabled:opacity-60 motion-reduce:transition-none';
 
 export default function ContactSection({ headingLevel = 'h2' }: ContactSectionProps) {
   const Heading = headingLevel;
   const submittingRef = useRef(false);
+  const [searchParams] = useSearchParams();
 
   const [values, setValues] = useState<FormValues>(initialValues);
   const [submittedName, setSubmittedName] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  // Preselect project type when arriving from a service ledger link
+  useEffect(() => {
+    const requestedType = searchParams.get('projectType');
+    if (requestedType && projectTypes.includes(requestedType)) {
+      setValues((prev) => ({ ...prev, projectType: requestedType }));
+      setErrors((prev) => ({ ...prev, projectType: undefined }));
+    }
+  }, [searchParams]);
 
   const validate = (next: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -214,9 +225,9 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
     <section id="contact" className="pb-10 pt-[clamp(56px,8vw,96px)]" aria-labelledby="contact-heading">
       <div className="site-container">
         <Reveal>
-          <div className="contact-surface grid grid-cols-1 gap-[clamp(24px,5vw,48px)] rounded-[32px] border border-lime/20 p-[clamp(28px,5vw,56px)] text-sand shadow-soft min-[981px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div className="contact-surface grid grid-cols-1 gap-[clamp(24px,5vw,48px)] rounded-[32px] border border-beige/20 p-[clamp(28px,5vw,56px)] text-sand shadow-soft min-[981px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div className="grid content-start gap-[18px]">
-              <span className="eyebrow-pill eyebrow-pill-dark inline-flex w-fit items-center gap-2 rounded-full border border-lime/30 bg-ink/45 px-3 py-1.5 font-mono text-[0.78rem] font-medium uppercase tracking-[0.08em] text-lime">
+              <span className="eyebrow-pill eyebrow-pill-dark inline-flex w-fit items-center gap-2 rounded-full border border-beige/30 bg-ink/45 px-3 py-1.5 font-mono text-[0.78rem] font-medium uppercase tracking-[0.08em] text-beige">
                 Start a conversation
               </span>
               <Heading id="contact-heading">Tell us what you want to build or maintain.</Heading>
@@ -227,24 +238,24 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
 
               <div className="mt-2 grid gap-3 border-t border-sand/18 pt-[18px]">
                 <div className="grid gap-0.5">
-                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-lime">
+                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-beige">
                     Email
                   </span>
                   <a
-                    className="text-[0.96rem] text-sand hover:text-lime"
+                    className="text-[0.96rem] text-sand hover:text-beige"
                     href={`mailto:${brand.email}`}
                   >
                     {brand.email}
                   </a>
                 </div>
                 <div className="grid gap-0.5">
-                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-lime">
+                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-beige">
                     Location
                   </span>
                   <span className="text-[0.96rem] text-sand">{brand.location}</span>
                 </div>
                 <div className="grid gap-0.5">
-                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-lime">
+                  <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-beige">
                     Availability
                   </span>
                   <span className="text-[0.96rem] text-sand">{brand.availability}</span>
@@ -259,7 +270,7 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
             >
               {status === 'success' ? (
                 <div
-                  className="grid gap-3 rounded-[14px] border border-deep-green bg-lime/24 p-[18px]"
+                  className="grid gap-3 rounded-[14px] border border-teal/35 bg-teal/10 p-[18px]"
                   role="status"
                 >
                   <h3>Request received</h3>
