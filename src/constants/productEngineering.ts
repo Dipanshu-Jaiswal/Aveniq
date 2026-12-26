@@ -1,4 +1,9 @@
 import type { FaqItem } from './content';
+import PE1 from '../../assets/Prouct-Engineer/PE1.png';
+import PE2 from '../../assets/Prouct-Engineer/PE2.png';
+import PE3 from '../../assets/Prouct-Engineer/PE3.png';
+import PE4 from '../../assets/Prouct-Engineer/PE4.png';
+import PE5 from '../../assets/Prouct-Engineer/PE5.png';
 
 export interface ProductCapability {
   id: string;
@@ -29,7 +34,7 @@ export const productEngineeringContent = {
     lead: 'We turn rough product ideas into complete, dependable applications—handling scope, interface design, full stack development, launch, and continuous improvement.',
     primaryCta: 'Start your product',
     secondaryCta: 'See the journey',
-    image: '',
+    image: PE1,
     imageAlt: 'Finished product on laptop and phone',
     placeholder: 'Finished product on laptop and phone',
   },
@@ -55,7 +60,7 @@ export const productEngineeringContent = {
       summary:
         'Start with the essential screens, accounts, and backend logic needed to put a real working product into users’ hands—without disposable demo shortcuts.',
       points: ['Focused first-release scope', 'Real authentication & database', 'Clean base for later phases'],
-      image: '',
+      image: PE2,
       imageAlt: 'Wireframe or first prototype',
       placeholder: 'Wireframe or first prototype',
     },
@@ -66,7 +71,7 @@ export const productEngineeringContent = {
       summary:
         'Build complete software products with workspaces, team invitations, role-based access, and modular backend APIs structured for growth.',
       points: ['Workspaces & user roles', 'Consistent UI component system', 'Scalable API & database design'],
-      image: '',
+      image: PE3,
       imageAlt: 'SaaS dashboard with plans and users',
       placeholder: 'SaaS dashboard with plans and users',
     },
@@ -77,7 +82,7 @@ export const productEngineeringContent = {
       summary:
         'Give your team searchable tables, filters, status views, and clean controls to manage users, content, orders, or support without spreadsheet sprawl.',
       points: ['Structured tables & filters', 'Role-guarded admin actions', 'Clear activity visibility'],
-      image: '',
+      image: PE4,
       imageAlt: 'Admin panel with tables and charts',
       placeholder: 'Admin panel with tables and charts',
     },
@@ -88,7 +93,7 @@ export const productEngineeringContent = {
       summary:
         'Connect payment providers, handle webhooks safely, manage subscription states, and unlock product access only after confirmed payments.',
       points: ['One-time & recurring flows', 'Webhook verification', 'Graceful status handling'],
-      image: '',
+      image: PE5,
       imageAlt: 'Checkout or subscription screen',
       placeholder: 'Checkout or subscription screen',
     },

@@ -1,10 +1,18 @@
 import type { FaqItem } from './content';
+import web1 from '../../assets/Web-platform/PE1.png';
+import web2 from '../../assets/Web-platform/PE2.png';
+import web3 from '../../assets/Web-platform/PE3.png';
+import web4 from '../../assets/Web-platform/PE4.png';
+import web5 from '../../assets/Web-platform/PE5.png';
 
 export interface WebBuildItem {
   id: string;
   label: string;
+  shortLabel: string;
   title: string;
   summary: string;
+  features: [string, string, string];
+  projectType: 'Website' | 'Web app development';
   image: string;
   imageAlt: string;
   placeholder: string;
@@ -28,7 +36,7 @@ export const webPlatformsContent = {
     lead: 'From crisp business websites to customer portals and storefronts, we engineer responsive React and Next.js experiences with strong accessibility and search fundamentals.',
     primaryCta: 'Build for web',
     secondaryCta: 'Explore builds',
-    image: '',
+    image: web1,
     imageAlt: 'Website on laptop and phone',
     placeholder: 'Website on laptop and phone',
   },
@@ -49,37 +57,65 @@ export const webPlatformsContent = {
   builds: [
     {
       id: 'business-sites',
-      label: '01 · Business Sites',
+      label: 'Business Sites',
+      shortLabel: 'Business sites',
       title: 'Company websites that explain your work clearly.',
       summary: 'Focused messaging, clean layout rhythm, mobile-first reading, and an enquiry path visitors can find immediately.',
-      image: '',
+      features: [
+        'Mobile-first responsive layout',
+        'Clear enquiry path on every page',
+        'Structured headings and search metadata',
+      ],
+      projectType: 'Website',
+      image: web2,
       imageAlt: 'Company website home page',
       placeholder: 'Company website home page',
     },
     {
       id: 'web-apps',
-      label: '02 · Web Apps',
+      label: 'Web Apps',
+      shortLabel: 'Web apps',
       title: 'Interactive applications tailored to your team.',
       summary: 'Dashboards, booking tools, and browser-based workflows engineered with typed components and clean API integration.',
-      image: '',
+      features: [
+        'Typed, reusable component architecture',
+        'Clean API and database integration',
+        'Role-aware screens and validation',
+      ],
+      projectType: 'Web app development',
+      image: web3,
       imageAlt: 'Web app dashboard',
       placeholder: 'Web app dashboard',
     },
     {
       id: 'ecommerce',
-      label: '03 · E-commerce',
+      label: 'E-commerce',
+      shortLabel: 'E-commerce',
       title: 'Storefronts designed for smooth browsing and checkout.',
       summary: 'Fast catalog filtering, clear product pages, mobile-friendly carts, and payment flows wired securely.',
-      image: '',
+      features: [
+        'Fast catalog browsing and filtering',
+        'Mobile-friendly cart and checkout flow',
+        'Payment verification before fulfillment',
+      ],
+      projectType: 'Website',
+      image: web4,
       imageAlt: 'Product listing and checkout',
       placeholder: 'Product listing and checkout',
     },
     {
       id: 'portals',
-      label: '04 · Portals',
+      label: 'Portals',
+      shortLabel: 'Portals',
       title: 'Self-service customer and partner login portals.',
       summary: 'Protected account areas where users review status, download documents, manage requests, or track billing.',
-      image: '',
+      features: [
+        'Protected sign-in and account access',
+        'Clear status, documents, and requests',
+        'Permissions scoped by user role',
+      ],
+      projectType: 'Web app development',
+      image: web5,
       imageAlt: 'Customer login portal',
       placeholder: 'Customer login portal',
     },

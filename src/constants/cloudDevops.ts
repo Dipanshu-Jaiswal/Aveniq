@@ -1,4 +1,7 @@
 import type { FaqItem } from './content';
+import Devops1 from '../../assets/Dev-Ops/CE1.png';
+import Devops2 from '../../assets/Dev-Ops/CE2.png';
+import Devops3 from '../../assets/Dev-Ops/CE3.png';
 
 export interface SimplePoint {
   title: string;
@@ -18,7 +21,7 @@ export const cloudDevopsContent = {
     lead: 'We set up repeatable cloud deployments, automated pipelines, backups, and practical monitoring so your team can ship updates without guesswork.',
     primaryCta: 'Plan my cloud',
     secondaryCta: 'See the pipeline',
-    image: '',
+    image: Devops1,
     imageAlt: 'Cloud architecture diagram',
     placeholder: 'Cloud architecture diagram',
   },
@@ -70,7 +73,7 @@ export const cloudDevopsContent = {
       label: 'Automated Delivery',
       title: 'Consistent pipelines from commit to live release.',
       text: 'Every update passes through the same build and verification steps automatically—reducing manual mistakes and making rollbacks straightforward.',
-      image: '',
+      image: Devops2,
       imageAlt: 'Deployment pipeline screen',
       placeholder: 'Deployment pipeline screen',
     },
@@ -78,7 +81,7 @@ export const cloudDevopsContent = {
       label: 'Operational Visibility',
       title: 'Spot issues early with clear logs and checks.',
       text: 'Straightforward health checks and structured logs help diagnose errors quickly without digging blindly through servers.',
-      image: '',
+      image: Devops3,
       imageAlt: 'Server metrics dashboard',
       placeholder: 'Server metrics dashboard',
     },

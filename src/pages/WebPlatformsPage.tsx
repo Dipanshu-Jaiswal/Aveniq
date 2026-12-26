@@ -6,6 +6,8 @@ import SectionHeader from '../components/common/SectionHeader';
 import WordRevealHeading from '../components/common/WordRevealHeading';
 import StackedFaq from '../components/common/StackedFaq';
 import BrowserAssembly from '../components/service/BrowserAssembly';
+import WebBuildTabs from '../components/service/WebBuildTabs';
+import WebProcessScroll from '../components/service/WebProcessScroll';
 import { webPlatformsContent } from '../constants/webPlatforms';
 
 export default function WebPlatformsPage() {
@@ -97,37 +99,16 @@ export default function WebPlatformsPage() {
         </div>
       </section>
 
-      {/* 4. What we build: horizontal showcase on desktop, stacked on mobile */}
+      {/* 4. What we build: interactive tabs (no horizontal scroll or pinning) */}
       <section id="web-builds" className="py-[clamp(56px,8vw,96px)]" aria-labelledby="wp-builds-heading">
         <div className="site-container">
           <SectionHeader
             id="wp-builds-heading"
             eyebrow="What we build"
             title="Business sites, web apps, e-commerce, and portals."
-            lead="Scroll sideways on desktop or browse stacked cards on mobile."
+            lead="Choose a category below to see what we build and the key features included."
           />
-          <div className="grid grid-cols-1 gap-5 min-[901px]:flex min-[901px]:snap-x min-[901px]:snap-mandatory min-[901px]:overflow-x-auto min-[901px]:pb-4">
-            {builds.map((item) => (
-              <article
-                key={item.id}
-                className="grid gap-4 rounded-[24px] border border-ink/14 bg-sand p-5 shadow-soft min-[901px]:w-[min(420px,38vw)] min-[901px]:shrink-0 min-[901px]:snap-start"
-              >
-                <ImageSlot
-                  src={item.image}
-                  alt={item.imageAlt}
-                  aspect="4/3"
-                  placeholder={item.placeholder}
-                />
-                <div className="grid gap-1.5 px-1">
-                  <span className="font-mono text-[0.74rem] font-medium uppercase tracking-[0.08em] text-teal">
-                    {item.label}
-                  </span>
-                  <h3 className="text-[1.18rem] text-deep-green">{item.title}</h3>
-                  <p className="text-[0.92rem] leading-[1.58] text-ink/72">{item.summary}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <WebBuildTabs items={builds} />
         </div>
       </section>
 
@@ -155,25 +136,16 @@ export default function WebPlatformsPage() {
         </div>
       </section>
 
-      {/* 6. Process */}
+      {/* 6. Process: vertical scroll progress line + sticky visual panel */}
       <section className="py-[clamp(48px,7vw,88px)]" aria-labelledby="wp-process-heading">
         <div className="site-container">
-          <SectionHeader id="wp-process-heading" eyebrow="Process" title="How we ship web platforms." />
-          <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[721px]:grid-cols-2 min-[1024px]:grid-cols-4">
-            {process.map((step, index) => (
-              <li key={step.title}>
-                <Reveal delay={index * 65}>
-                  <article className="flex h-full flex-col gap-2 rounded-[20px] border border-ink/14 bg-sand p-6 shadow-soft">
-                    <span className="font-mono text-[0.74rem] font-medium uppercase tracking-[0.08em] text-teal">
-                      0{index + 1}
-                    </span>
-                    <h3 className="text-deep-green">{step.title}</h3>
-                    <p className="text-[0.92rem] leading-[1.56] text-ink/72">{step.text}</p>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+          <SectionHeader
+            id="wp-process-heading"
+            eyebrow="Process"
+            title="How we ship web platforms."
+            lead="Scroll through all four stages from initial sitemap through launch."
+          />
+          <WebProcessScroll steps={process} />
         </div>
       </section>
 

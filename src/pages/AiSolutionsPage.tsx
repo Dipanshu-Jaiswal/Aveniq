@@ -6,6 +6,7 @@ import ImageSlot from '../components/common/ImageSlot';
 import SectionHeader from '../components/common/SectionHeader';
 import StackedFaq from '../components/common/StackedFaq';
 import RagFlowDiagram from '../components/service/RagFlowDiagram';
+import AiCapabilitiesCube from '../components/service/AiCapabilitiesCube';
 import { useInViewport } from '../hooks/useInViewport';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { aiSolutionsContent } from '../constants/aiSolutions';
@@ -33,9 +34,8 @@ function WordRevealHeading({
       {words.map((word, index) => (
         <span key={`${word}-${index}`} className="inline-block overflow-hidden pb-1">
           <span
-            className={`inline-block transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-              visible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
-            }`}
+            className={`inline-block transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${visible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
+              }`}
             style={{ transitionDelay: reducedMotion ? '0ms' : `${index * 65}ms` }}
           >
             {word}
@@ -123,67 +123,9 @@ export default function AiSolutionsPage() {
         </div>
       </section>
 
-      {/* 3. Capabilities: sticky alternating text and image blocks */}
-      <section className="py-[clamp(56px,8vw,104px)]" aria-labelledby="ai-capabilities-heading">
-        <div className="site-container">
-          <SectionHeader
-            id="ai-capabilities-heading"
-            eyebrow="Capabilities"
-            title="Four practical ways we put AI to work."
-            lead="Start with the single capability that solves your biggest bottleneck, then expand smoothly."
-          />
-
-          <div className="grid gap-[clamp(48px,8vw,96px)]">
-            {capabilities.map((cap, index) => {
-              const reversed = index % 2 === 1;
-              return (
-                <article
-                  key={cap.id}
-                  id={cap.id}
-                  className="grid grid-cols-1 items-start gap-[clamp(24px,4vw,56px)] min-[921px]:grid-cols-2"
-                >
-                  <div
-                    className={`grid gap-4 min-[921px]:sticky min-[921px]:top-[112px] ${
-                      reversed ? 'min-[921px]:order-2' : ''
-                    }`}
-                  >
-                    <span className="font-mono text-[0.76rem] font-medium uppercase tracking-[0.1em] text-teal">
-                      {cap.label}
-                    </span>
-                    <h3 className="text-[clamp(1.65rem,2.8vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink">
-                      {cap.title}
-                    </h3>
-                    <p className="max-w-[48ch] text-[1rem] leading-[1.66] text-ink/75">
-                      {cap.summary}
-                    </p>
-                    <ul className="m-0 grid list-none gap-2 pt-2 p-0">
-                      {cap.points.map((point) => (
-                        <li
-                          key={point}
-                          className="relative pl-5 text-[0.94rem] text-deep-green before:absolute before:left-0 before:top-[0.52em] before:h-2 before:w-2 before:rounded-full before:bg-teal before:content-['']"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className={reversed ? 'min-[921px]:order-1' : ''}>
-                    <Reveal delay={90}>
-                      <ImageSlot
-                        src={cap.image}
-                        alt={cap.imageAlt}
-                        aspect="16/10"
-                        placeholder={cap.placeholder}
-                        parallax
-                      />
-                    </Reveal>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
+      {/* 3. Capabilities: pinned rotating 3D cube (swipeable card flip on mobile) */}
+      <section aria-label="Four practical ways we put AI to work">
+        <AiCapabilitiesCube items={capabilities} />
       </section>
 
       {/* 4. How a RAG system works: animated SVG flow */}

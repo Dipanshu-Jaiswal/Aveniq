@@ -6,7 +6,8 @@ import SectionHeader from '../components/common/SectionHeader';
 import WordRevealHeading from '../components/common/WordRevealHeading';
 import StackedFaq from '../components/common/StackedFaq';
 import ConsultingTabs from '../components/service/ConsultingTabs';
-import ProductJourneyLine from '../components/service/ProductJourneyLine';
+import ConsultingProcessFlow from '../components/service/ConsultingProcessFlow';
+import ArchitectureScanDiagram from '../components/service/ArchitectureScanDiagram';
 import { consultingContent } from '../constants/consulting';
 
 export default function ConsultingPage() {
@@ -104,28 +105,34 @@ export default function ConsultingPage() {
           </div>
 
           <div className="grid gap-12">
-            <article className="grid grid-cols-1 items-center gap-8 min-[921px]:grid-cols-2">
-              <div className="grid gap-3">
-                <span className="font-mono text-[0.76rem] font-medium uppercase tracking-[0.1em] text-teal">
-                  {media.architecture.label}
-                </span>
-                <h3 className="text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold tracking-[-0.02em] text-ink">
-                  {media.architecture.title}
-                </h3>
-                <p className="max-w-[48ch] text-[0.98rem] leading-[1.64] text-ink/75">
-                  {media.architecture.text}
-                </p>
-              </div>
-              <Reveal delay={80}>
-                <ImageSlot
-                  src={media.architecture.image}
-                  alt={media.architecture.imageAlt}
-                  aspect="16/10"
-                  placeholder={media.architecture.placeholder}
-                  parallax
-                />
-              </Reveal>
-            </article>
+            <div className="grid gap-6">
+              <article className="grid grid-cols-1 items-center gap-8 min-[921px]:grid-cols-2">
+                <div className="grid gap-3">
+                  <span className="font-mono text-[0.76rem] font-medium uppercase tracking-[0.1em] text-teal">
+                    {media.architecture.label}
+                  </span>
+                  <WordRevealHeading
+                    as="h2"
+                    text={media.architecture.title}
+                    className="text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold tracking-[-0.02em] text-ink"
+                  />
+                  <p className="max-w-[48ch] text-[0.98rem] leading-[1.64] text-ink/75">
+                    {media.architecture.text}
+                  </p>
+                </div>
+                <Reveal delay={80}>
+                  <ImageSlot
+                    src={media.architecture.image}
+                    alt={media.architecture.imageAlt}
+                    aspect="16/10"
+                    placeholder={media.architecture.placeholder}
+                    parallax
+                  />
+                </Reveal>
+              </article>
+
+              <ArchitectureScanDiagram />
+            </div>
 
             <article className="grid grid-cols-1 items-center gap-8 min-[921px]:grid-cols-2">
               <div className="grid gap-3 min-[921px]:order-2">
@@ -155,7 +162,7 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      {/* 4. How it works: scroll-drawn roadmap line */}
+      {/* 4. How it works: curved dashed line with travelling compass marker */}
       <section className="py-[clamp(56px,8vw,96px)]" aria-labelledby="cons-process-heading">
         <div className="site-container">
           <SectionHeader
@@ -163,7 +170,7 @@ export default function ConsultingPage() {
             eyebrow="How it works"
             title="Discovery call, review, written recommendations, support."
           />
-          <ProductJourneyLine steps={howItWorks} />
+          <ConsultingProcessFlow steps={howItWorks} />
         </div>
       </section>
 

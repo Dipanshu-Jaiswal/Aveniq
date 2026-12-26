@@ -6,6 +6,8 @@ import SectionHeader from '../components/common/SectionHeader';
 import WordRevealHeading from '../components/common/WordRevealHeading';
 import StackedFaq from '../components/common/StackedFaq';
 import ProductJourneyLine from '../components/service/ProductJourneyLine';
+import HandoverBox from '../components/service/HandoverBox';
+import PlatformTower from '../components/service/PlatformTower';
 import { productEngineeringContent } from '../constants/productEngineering';
 
 export default function ProductEngineeringPage() {
@@ -99,67 +101,9 @@ export default function ProductEngineeringPage() {
         </div>
       </section>
 
-      {/* 3. What we build: sticky alternating text & image blocks */}
-      <section className="py-[clamp(56px,8vw,104px)]" aria-labelledby="pe-builds-heading">
-        <div className="site-container">
-          <SectionHeader
-            id="pe-builds-heading"
-            eyebrow="What we build"
-            title="From first release to full platform."
-            lead="Start with the core product flow, then layer on team features, admin tools, and billing as your needs grow."
-          />
-
-          <div className="grid gap-[clamp(48px,8vw,96px)]">
-            {builds.map((item, index) => {
-              const reversed = index % 2 === 1;
-              return (
-                <article
-                  key={item.id}
-                  id={item.id}
-                  className="grid grid-cols-1 items-start gap-[clamp(24px,4vw,56px)] min-[921px]:grid-cols-2"
-                >
-                  <div
-                    className={`grid gap-4 min-[921px]:sticky min-[921px]:top-[112px] ${
-                      reversed ? 'min-[921px]:order-2' : ''
-                    }`}
-                  >
-                    <span className="font-mono text-[0.76rem] font-medium uppercase tracking-[0.1em] text-teal">
-                      {item.label}
-                    </span>
-                    <h3 className="text-[clamp(1.65rem,2.8vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="max-w-[48ch] text-[1rem] leading-[1.66] text-ink/75">
-                      {item.summary}
-                    </p>
-                    <ul className="m-0 grid list-none gap-2 p-0 pt-2">
-                      {item.points.map((point) => (
-                        <li
-                          key={point}
-                          className="relative pl-5 text-[0.94rem] text-deep-green before:absolute before:left-0 before:top-[0.52em] before:h-2 before:w-2 before:rounded-full before:bg-teal before:content-['']"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className={reversed ? 'min-[921px]:order-1' : ''}>
-                    <Reveal delay={90}>
-                      <ImageSlot
-                        src={item.image}
-                        alt={item.imageAlt}
-                        aspect="16/10"
-                        placeholder={item.placeholder}
-                        parallax
-                      />
-                    </Reveal>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
+      {/* 3. What we build: floor-by-floor isometric tower */}
+      <section aria-label="From first release to full platform">
+        <PlatformTower items={builds} />
       </section>
 
       {/* 4. Product journey: scroll-drawn line */}
@@ -199,27 +143,10 @@ export default function ProductEngineeringPage() {
         </div>
       </section>
 
-      {/* 6. What you receive */}
-      <section className="py-[clamp(56px,8vw,96px)]" aria-labelledby="pe-receive-heading">
+      {/* 6. What you receive: 3D product handover box */}
+      <section className="py-[clamp(48px,6vw,72px)]" aria-label="What you receive">
         <div className="site-container">
-          <SectionHeader
-            id="pe-receive-heading"
-            eyebrow="What you receive"
-            title="Everything needed to run and extend your product."
-          />
-          <div className="grid grid-cols-1 gap-4 min-[721px]:grid-cols-2 min-[1024px]:grid-cols-5">
-            {deliverables.map((item, index) => (
-              <Reveal key={item.title} delay={index * 65}>
-                <article className="flex h-full flex-col gap-2 rounded-[20px] border border-ink/14 bg-sand p-5 shadow-soft">
-                  <span className="font-mono text-[0.74rem] font-medium uppercase tracking-[0.08em] text-teal">
-                    0{index + 1}
-                  </span>
-                  <h3 className="text-[1.08rem] text-deep-green">{item.title}</h3>
-                  <p className="text-[0.88rem] leading-[1.56] text-ink/72">{item.text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <HandoverBox items={deliverables} contactHref={contactHref} />
         </div>
       </section>
 

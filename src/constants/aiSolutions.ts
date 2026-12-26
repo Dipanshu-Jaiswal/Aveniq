@@ -1,4 +1,9 @@
 import type { FaqItem } from './content';
+import aiHeroImage from '../../assets/AI -dashboard/AI1.png';
+import AI2 from '../../assets/AI -dashboard/AI2.png';
+import AI3 from '../../assets/AI -dashboard/AI3.png';
+import AI4 from '../../assets/AI -dashboard/AI4.png';
+import AI5 from '../../assets/AI -dashboard/AI5.png';
 
 export interface AiCapability {
   id: string;
@@ -29,8 +34,8 @@ export const aiSolutionsContent = {
     lead: 'We design and integrate language models, retrieval pipelines, and guided automation around your documents, permissions, and review process.',
     primaryCta: 'Start an AI project',
     secondaryCta: 'See how RAG works',
-    image: '',
-    imageAlt: 'AI dashboard or assistant interface',
+    image: aiHeroImage,
+    imageAlt: 'AI dashboard and assistant interface',
     placeholder: 'AI dashboard or assistant interface',
   },
   problems: [
@@ -55,7 +60,7 @@ export const aiSolutionsContent = {
       summary:
         'Connect language models cleanly into your existing web app, internal dashboard, or customer workflow—with structured outputs and reliable fallbacks.',
       points: ['Prompt & output validation', 'Model-agnostic backend layer', 'Clear fallback responses'],
-      image: '',
+      image: AI2,
       imageAlt: 'Chat assistant inside a business app',
       placeholder: 'Chat assistant inside a business app',
     },
@@ -66,7 +71,7 @@ export const aiSolutionsContent = {
       summary:
         'Guide requests through clear steps: classify intent, gather approved context, prepare a draft, and pause for human approval before taking sensitive action.',
       points: ['Tool-level permissions', 'Step-by-step audit logs', 'Approval gates for key actions'],
-      image: '',
+      image: AI3,
       imageAlt: 'Agent workflow with connected steps',
       placeholder: 'Agent workflow with connected steps',
     },
@@ -77,7 +82,7 @@ export const aiSolutionsContent = {
       summary:
         'Turn policies, manuals, PDFs, and internal docs into a searchable index so staff and customers get answers backed by verifiable source passages.',
       points: ['Document ingestion & chunking', 'Role-scoped retrieval', 'Inline source citations'],
-      image: '',
+      image: AI4,
       imageAlt: 'Document search with cited answer',
       placeholder: 'Document search with cited answer',
     },
@@ -88,7 +93,7 @@ export const aiSolutionsContent = {
       summary:
         'Pair practical AI steps with dependable webhooks and queues so forms, emails, tickets, and CRM records stay updated without constant copy-pasting.',
       points: ['Connected API pipelines', 'Retry & error handling', 'Clear status visibility'],
-      image: '',
+      image: AI5,
       imageAlt: 'Before and after workflow',
       placeholder: 'Before and after workflow',
     },

@@ -1,4 +1,7 @@
 import type { FaqItem } from './content';
+import Consulting1 from '../../assets/Consulting/Consult1.png';
+import Consulting2 from '../../assets/Consulting/Consult2.png';
+import Consulting3 from '../../assets/Consulting/Consult3.png';
 
 export interface StageTab {
   id: string;
@@ -25,7 +28,7 @@ export const consultingContent = {
     headline: 'Clear technical direction from startup to scale',
     lead: 'Practical engineering advice before you commit budget or mid-build—so your product stays simple, secure, and ready for the next stage.',
     ctaLabel: 'Get guidance',
-    image: '',
+    image: Consulting1,
     imageAlt: 'Founder and developer planning session',
     placeholder: 'Founder and developer planning session',
   },
@@ -118,7 +121,7 @@ export const consultingContent = {
       label: 'Architecture Review',
       title: 'See how every piece connects before you build.',
       text: 'We document data paths, API boundaries, and permission rules clearly so technical and non-technical stakeholders share one picture.',
-      image: '',
+      image: Consulting2,
       imageAlt: 'System architecture diagram',
       placeholder: 'System architecture diagram',
     },
@@ -126,7 +129,7 @@ export const consultingContent = {
       label: 'Roadmap Planning',
       title: 'Prioritize what matters now and park the rest.',
       text: 'A calm, sequenced roadmap helps you invest effort in the highest-value steps first and avoid expensive rework.',
-      image: '',
+      image: Consulting3,
       imageAlt: 'Product roadmap board',
       placeholder: 'Product roadmap board',
     },
