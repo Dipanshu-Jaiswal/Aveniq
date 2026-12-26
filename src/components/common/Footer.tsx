@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-[clamp(40px,6vw,72px)] bg-ink pb-7 pt-[clamp(40px,6vw,64px)] text-sand">
+    <footer className="mt-4 bg-ink pb-7 pt-[clamp(40px,6vw,64px)] text-sand">
       <div className="site-container">
         <div className="grid grid-cols-1 gap-8 border-b border-sand/14 pb-9 min-[721px]:grid-cols-2 min-[981px]:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,0.8fr))_minmax(0,1fr)]">
           <div className="grid content-start gap-3">

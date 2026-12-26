@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from '../landing/Navbar';
+import BigWordmark from './BigWordmark';
 import Footer from './Footer';
 import ScrollProgress from './ScrollProgress';
 import ScrollRestoration from './ScrollRestoration';
@@ -19,6 +20,7 @@ export default function Layout() {
       <main id="main-content">
         <Outlet />
       </main>
+      <BigWordmark word="AVENIQ" ariaLabel="Aveniq" />
       <Footer />
     </>
   );

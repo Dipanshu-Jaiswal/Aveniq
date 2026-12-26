@@ -6,6 +6,7 @@ import WorkSection from '../components/landing/WorkSection';
 import HowItWorks from '../components/landing/HowItWorks';
 import SecuritySection from '../components/landing/SecuritySection';
 import AboutSection from '../components/landing/AboutSection';
+import FounderSection from '../components/landing/FounderSection';
 import FaqSection from '../components/landing/FaqSection';
 import ContactSection from '../components/landing/ContactSection';
 import { pageSeo } from '../constants/seo';
@@ -21,6 +22,7 @@ export default function Home() {
       <HowItWorks />
       <SecuritySection />
       <AboutSection />
+      <FounderSection />
       <FaqSection />
       <ContactSection />
     </>

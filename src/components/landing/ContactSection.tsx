@@ -211,7 +211,7 @@ export default function ContactSection({ headingLevel = 'h2' }: ContactSectionPr
   const isSubmitting = status === 'submitting';
 
   return (
-    <section id="contact" className="py-[clamp(56px,8vw,96px)]" aria-labelledby="contact-heading">
+    <section id="contact" className="pb-10 pt-[clamp(56px,8vw,96px)]" aria-labelledby="contact-heading">
       <div className="site-container">
         <Reveal>
           <div className="contact-surface grid grid-cols-1 gap-[clamp(24px,5vw,48px)] rounded-[32px] border border-lime/20 p-[clamp(28px,5vw,56px)] text-sand shadow-soft min-[981px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
