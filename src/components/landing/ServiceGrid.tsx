@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { preloadServiceRoute } from '../../lib/serviceRoutes';
 import { engineeringLedger } from '../../constants/services';
 import { useInViewport } from '../../hooks/useInViewport';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
@@ -199,6 +200,9 @@ export default function ServiceGrid({ headingLevel = 'h2' }: ServiceGridProps) {
                     <div className="pt-1 min-[901px]:justify-self-end min-[901px]:pt-0">
                       <Link
                         to={item.to}
+                        onMouseEnter={() => preloadServiceRoute(item.to)}
+                        onFocus={() => preloadServiceRoute(item.to)}
+                        onTouchStart={() => preloadServiceRoute(item.to)}
                         className="group/cta inline-flex min-h-[44px] items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
                       >
                         <span

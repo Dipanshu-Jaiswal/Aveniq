@@ -66,6 +66,7 @@ export default function ConsultingPage() {
                 aspect="4/5"
                 placeholder={hero.placeholder}
                 parallax
+                priority
               />
             </Reveal>
           </div>

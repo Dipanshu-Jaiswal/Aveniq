@@ -8,6 +8,7 @@ interface ImageSlotProps {
   placeholder: string;
   parallax?: boolean;
   dark?: boolean;
+  priority?: boolean;
   className?: string;
 }
 
@@ -18,6 +19,7 @@ export default function ImageSlot({
   placeholder,
   parallax = false,
   dark = false,
+  priority = false,
   className = '',
 }: ImageSlotProps) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -83,7 +85,9 @@ export default function ImageSlot({
             src={src}
             alt={alt ?? placeholder}
             className="block h-full w-full object-cover"
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            {...(priority ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
           />
         ) : (
           <div

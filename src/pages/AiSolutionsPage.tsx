@@ -96,6 +96,7 @@ export default function AiSolutionsPage() {
                 aspect="4/5"
                 placeholder={hero.placeholder}
                 parallax
+                priority
               />
             </Reveal>
           </div>

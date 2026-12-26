@@ -69,6 +69,7 @@ export default function CloudDevopsPage() {
               aspect="21/9"
               placeholder={hero.placeholder}
               parallax
+              priority
             />
           </Reveal>
         </div>

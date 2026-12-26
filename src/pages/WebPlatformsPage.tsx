@@ -57,6 +57,7 @@ export default function WebPlatformsPage() {
                 aspect="16/10"
                 placeholder={hero.placeholder}
                 parallax
+                priority
               />
             </Reveal>
           </div>
